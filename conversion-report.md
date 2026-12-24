@@ -3,17 +3,17 @@
 Upstream 216ab6d473dc983c386965e5124ccc1d61b777c2
 
 Scanned 1743 packages and 2844 sources.
-Passed 929 plugins across 533 packages. Tier 1 multisrc 561, Tier 2 transpiled 350, zh-template 18.
-zh 55/110 (50.0%), zh including variants 67/144 (46.5%), src/zh packages 50/84 (59.5%).
+Passed 1243 plugins across 575 packages. Tier 1 multisrc 570, Tier 2 transpiled 634, zh-template 39, imageTransform 47.
+zh 90/110 (81.8%), zh including variants 112/144 (77.8%), src/zh packages 71/84 (84.5%).
 
 Pass means syntax, VM load, manifest, exports and digest checks. Website compatibility requires per-site testing.
 
 | themes | Count |
 | --- | ---: |
-| madara | 168 |
+| madara | 169 |
 | mangathemesia | 93 |
 | hentaihand | 53 |
-| galleryadults | 37 |
+| galleryadults | 45 |
 | zeistmanga | 26 |
 | keyoapp | 16 |
 | mangacatalog | 16 |
@@ -26,9 +26,9 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | masonry | 7 |
 | crunchyscanst | 7 |
 | uzaymanga | 7 |
+| mccms | 7 |
 | guya | 6 |
 | solomanga | 6 |
-| mccms | 6 |
 | mmrcms | 3 |
 | manga18 | 3 |
 | goda | 3 |
@@ -52,9 +52,9 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 
 | blockedPackages | Count |
 | --- | ---: |
-| native_bitmap_descramble | 150 |
+| native_bitmap_descramble | 148 |
 | blocked_webview | 49 |
-| blocked_image_crypto | 35 |
+| blocked_image_crypto | 30 |
 | blocked_bitmap_drm | 29 |
 | blocked_dynamic_js | 8 |
 | blocked_antibot_pow | 6 |
@@ -62,8 +62,8 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 
 | blocked | Count |
 | --- | ---: |
-| native_bitmap_descramble | 260 |
-| blocked_image_crypto | 154 |
+| native_bitmap_descramble | 219 |
+| blocked_image_crypto | 148 |
 | blocked_webview | 102 |
 | blocked_bitmap_drm | 34 |
 | blocked_antibot_pow | 32 |
@@ -72,16 +72,16 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 
 | manual | Count |
 | --- | ---: |
-| unresolved_search_request | 607 |
-| custom_interceptor_or_protocol | 297 |
-| custom_kotlin_override | 126 |
+| unresolved_search_request | 471 |
+| custom_interceptor_or_protocol | 190 |
+| custom_kotlin_override | 116 |
 | unresolved_selectors | 76 |
 | unsupported_theme | 74 |
 | unresolved_json_mapping | 48 |
-| unsupported_crypto_flow | 38 |
+| unsupported_crypto_flow | 25 |
 | requires_session | 11 |
 | custom_post_body | 8 |
-| custom_page_logic | 7 |
+| custom_page_logic | 6 |
 | access_challenge | 4 |
 
 ## Source diagnostics
@@ -90,22 +90,22 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | src/all/achymanga | es | 9124545289113350724 |  |  | blocked | native_bitmap_descramble | src/all/achymanga/src/eu/kanade/tachiyomi/extension/all/achymanga/AchyManga.kt:3 |
 | src/all/achymanga | en | 2311891545723109443 |  |  | blocked | native_bitmap_descramble | src/all/achymanga/src/eu/kanade/tachiyomi/extension/all/achymanga/AchyManga.kt:3 |
-| src/all/ahrigallery | all | 6328598225352606131 |  |  | manual | unresolved_search_request | src/all/ahrigallery/src/eu/kanade/tachiyomi/extension/all/ahrigallery/AhriGallery.kt:8 |
-| src/all/ahrigallery | ja | 1960348568282192357 |  |  | manual | unresolved_search_request | src/all/ahrigallery/src/eu/kanade/tachiyomi/extension/all/ahrigallery/AhriGallery.kt:8 |
-| src/all/ahrigallery | en | 4258304358617590905 |  |  | manual | unresolved_search_request | src/all/ahrigallery/src/eu/kanade/tachiyomi/extension/all/ahrigallery/AhriGallery.kt:8 |
-| src/all/ahrigallery | zh | 1372423715108515770 |  |  | manual | unresolved_search_request | src/all/ahrigallery/src/eu/kanade/tachiyomi/extension/all/ahrigallery/AhriGallery.kt:8 |
-| src/all/ahrigallery | ko | 2272968505628123821 |  |  | manual | unresolved_search_request | src/all/ahrigallery/src/eu/kanade/tachiyomi/extension/all/ahrigallery/AhriGallery.kt:8 |
-| src/all/ahrigallery | es | 2856239890980432357 |  |  | manual | unresolved_search_request | src/all/ahrigallery/src/eu/kanade/tachiyomi/extension/all/ahrigallery/AhriGallery.kt:8 |
-| src/all/ahrigallery | ru | 4329145079584492278 |  |  | manual | unresolved_search_request | src/all/ahrigallery/src/eu/kanade/tachiyomi/extension/all/ahrigallery/AhriGallery.kt:8 |
-| src/all/ahrigallery | pt-BR | 3048011790006528311 |  |  | manual | unresolved_search_request | src/all/ahrigallery/src/eu/kanade/tachiyomi/extension/all/ahrigallery/AhriGallery.kt:8 |
-| src/all/ahrigallery | fr | 5937177378021211964 |  |  | manual | unresolved_search_request | src/all/ahrigallery/src/eu/kanade/tachiyomi/extension/all/ahrigallery/AhriGallery.kt:8 |
-| src/all/ahrigallery | it | 4379891807461663275 |  |  | manual | unresolved_search_request | src/all/ahrigallery/src/eu/kanade/tachiyomi/extension/all/ahrigallery/AhriGallery.kt:8 |
-| src/all/ahrigallery | th | 3829920968364015322 |  |  | manual | unresolved_search_request | src/all/ahrigallery/src/eu/kanade/tachiyomi/extension/all/ahrigallery/AhriGallery.kt:8 |
-| src/all/ahrigallery | vi | 5024798663886457296 |  |  | manual | unresolved_search_request | src/all/ahrigallery/src/eu/kanade/tachiyomi/extension/all/ahrigallery/AhriGallery.kt:8 |
-| src/all/ahrigallery | de | 4412688559575210949 |  |  | manual | unresolved_search_request | src/all/ahrigallery/src/eu/kanade/tachiyomi/extension/all/ahrigallery/AhriGallery.kt:8 |
-| src/all/ahrigallery | pl | 7827272650923841198 |  |  | manual | unresolved_search_request | src/all/ahrigallery/src/eu/kanade/tachiyomi/extension/all/ahrigallery/AhriGallery.kt:8 |
-| src/all/ahrigallery | hu | 8915550428254109518 |  |  | manual | unresolved_search_request | src/all/ahrigallery/src/eu/kanade/tachiyomi/extension/all/ahrigallery/AhriGallery.kt:8 |
-| src/all/ahrigallery | nl | 9085357847141928759 |  |  | manual | unresolved_search_request | src/all/ahrigallery/src/eu/kanade/tachiyomi/extension/all/ahrigallery/AhriGallery.kt:8 |
+| src/all/ahrigallery | all | 6328598225352606131 |  | transpiled | passed |  | src/all/ahrigallery |
+| src/all/ahrigallery | ja | 1960348568282192357 |  | transpiled | passed |  | src/all/ahrigallery |
+| src/all/ahrigallery | en | 4258304358617590905 |  | transpiled | passed |  | src/all/ahrigallery |
+| src/all/ahrigallery | zh | 1372423715108515770 |  | transpiled | passed |  | src/all/ahrigallery |
+| src/all/ahrigallery | ko | 2272968505628123821 |  | transpiled | passed |  | src/all/ahrigallery |
+| src/all/ahrigallery | es | 2856239890980432357 |  | transpiled | passed |  | src/all/ahrigallery |
+| src/all/ahrigallery | ru | 4329145079584492278 |  | transpiled | passed |  | src/all/ahrigallery |
+| src/all/ahrigallery | pt-BR | 3048011790006528311 |  | transpiled | passed |  | src/all/ahrigallery |
+| src/all/ahrigallery | fr | 5937177378021211964 |  | transpiled | passed |  | src/all/ahrigallery |
+| src/all/ahrigallery | it | 4379891807461663275 |  | transpiled | passed |  | src/all/ahrigallery |
+| src/all/ahrigallery | th | 3829920968364015322 |  | transpiled | passed |  | src/all/ahrigallery |
+| src/all/ahrigallery | vi | 5024798663886457296 |  | transpiled | passed |  | src/all/ahrigallery |
+| src/all/ahrigallery | de | 4412688559575210949 |  | transpiled | passed |  | src/all/ahrigallery |
+| src/all/ahrigallery | pl | 7827272650923841198 |  | transpiled | passed |  | src/all/ahrigallery |
+| src/all/ahrigallery | hu | 8915550428254109518 |  | transpiled | passed |  | src/all/ahrigallery |
+| src/all/ahrigallery | nl | 9085357847141928759 |  | transpiled | passed |  | src/all/ahrigallery |
 | src/all/airibox | all | 8745980356692752458 |  |  | manual | unresolved_search_request | src/all/airibox/src/eu/kanade/tachiyomi/extension/all/airibox/Airibox.kt:8 |
 | src/all/akuma | all | 1843646695111412994 |  |  | blocked | blocked_antibot_pow | src/all/akuma/src/eu/kanade/tachiyomi/extension/all/akuma/Akuma.kt:83 |
 | src/all/akuma | en | 8524619729907384865 |  |  | blocked | blocked_antibot_pow | src/all/akuma/src/eu/kanade/tachiyomi/extension/all/akuma/Akuma.kt:83 |
@@ -146,10 +146,10 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | src/all/capibaratraductor | es | 3335229490349802396 |  |  | blocked | blocked_webview | src/all/capibaratraductor/src/eu/kanade/tachiyomi/extension/all/capibaratraductor/CapibaraTraductor.kt:200 |
 | src/all/capibaratraductor | en | 8394685727969585479 |  |  | blocked | blocked_webview | src/all/capibaratraductor/src/eu/kanade/tachiyomi/extension/all/capibaratraductor/CapibaraTraductor.kt:200 |
 | src/all/capibaratraductor | pt-BR | 5272454823212216907 |  |  | blocked | blocked_webview | src/all/capibaratraductor/src/eu/kanade/tachiyomi/extension/all/capibaratraductor/CapibaraTraductor.kt:200 |
-| src/all/cinblue | all | 5232709760718559121 |  |  | manual | unresolved_search_request | src/all/cinblue/src/eu/kanade/tachiyomi/extension/all/cinblue/CinBlue.kt:8 |
-| src/all/cinblue | en | 6252997692648633798 |  |  | manual | unresolved_search_request | src/all/cinblue/src/eu/kanade/tachiyomi/extension/all/cinblue/CinBlue.kt:8 |
-| src/all/cinblue | ja | 282017109666936520 |  |  | manual | unresolved_search_request | src/all/cinblue/src/eu/kanade/tachiyomi/extension/all/cinblue/CinBlue.kt:8 |
-| src/all/cinblue | zh | 7995694354716275847 |  |  | manual | unresolved_search_request | src/all/cinblue/src/eu/kanade/tachiyomi/extension/all/cinblue/CinBlue.kt:8 |
+| src/all/cinblue | all | 5232709760718559121 |  | transpiled | passed |  | src/all/cinblue |
+| src/all/cinblue | en | 6252997692648633798 |  | transpiled | passed |  | src/all/cinblue |
+| src/all/cinblue | ja | 282017109666936520 |  | transpiled | passed |  | src/all/cinblue |
+| src/all/cinblue | zh | 7995694354716275847 |  | transpiled | passed |  | src/all/cinblue |
 | src/all/cloudinsect | en | 2636590127264722226 |  |  | blocked | native_bitmap_descramble | src/all/cloudinsect/src/eu/kanade/tachiyomi/extension/all/cloudinsect/CloudInsect.kt:3 |
 | src/all/cloudinsect | fr | 4865216530221384166 |  |  | blocked | native_bitmap_descramble | src/all/cloudinsect/src/eu/kanade/tachiyomi/extension/all/cloudinsect/CloudInsect.kt:3 |
 | src/all/cloudinsect | zh | 2427108159055219287 |  |  | blocked | native_bitmap_descramble | src/all/cloudinsect/src/eu/kanade/tachiyomi/extension/all/cloudinsect/CloudInsect.kt:3 |
@@ -160,62 +160,62 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | src/all/cloudinsect | ru | 2298694533211369251 |  |  | blocked | native_bitmap_descramble | src/all/cloudinsect/src/eu/kanade/tachiyomi/extension/all/cloudinsect/CloudInsect.kt:3 |
 | src/all/cloudinsect | es | 5505799999599764017 |  |  | blocked | native_bitmap_descramble | src/all/cloudinsect/src/eu/kanade/tachiyomi/extension/all/cloudinsect/CloudInsect.kt:3 |
 | src/all/cloudinsect | ar | 6134198763572776095 |  |  | blocked | native_bitmap_descramble | src/all/cloudinsect/src/eu/kanade/tachiyomi/extension/all/cloudinsect/CloudInsect.kt:3 |
-| src/all/comicfury | all | 5182817189941556265 |  |  | manual | custom_interceptor_or_protocol | src/all/comicfury/src/eu/kanade/tachiyomi/extension/all/comicfury/ComicFury.kt:14 |
-| src/all/comicfury | en | 6251704791239468278 |  |  | manual | custom_interceptor_or_protocol | src/all/comicfury/src/eu/kanade/tachiyomi/extension/all/comicfury/ComicFury.kt:14 |
-| src/all/comicfury | es | 4984634867953711392 |  |  | manual | custom_interceptor_or_protocol | src/all/comicfury/src/eu/kanade/tachiyomi/extension/all/comicfury/ComicFury.kt:14 |
-| src/all/comicfury | pt-BR | 8655141799625656041 |  |  | manual | custom_interceptor_or_protocol | src/all/comicfury/src/eu/kanade/tachiyomi/extension/all/comicfury/ComicFury.kt:14 |
-| src/all/comicfury | de | 7464199493988606175 |  |  | manual | custom_interceptor_or_protocol | src/all/comicfury/src/eu/kanade/tachiyomi/extension/all/comicfury/ComicFury.kt:14 |
-| src/all/comicfury | fr | 2880365189708146138 |  |  | manual | custom_interceptor_or_protocol | src/all/comicfury/src/eu/kanade/tachiyomi/extension/all/comicfury/ComicFury.kt:14 |
-| src/all/comicfury | it | 4412608991854703246 |  |  | manual | custom_interceptor_or_protocol | src/all/comicfury/src/eu/kanade/tachiyomi/extension/all/comicfury/ComicFury.kt:14 |
-| src/all/comicfury | pl | 7974978914502436971 |  |  | manual | custom_interceptor_or_protocol | src/all/comicfury/src/eu/kanade/tachiyomi/extension/all/comicfury/ComicFury.kt:14 |
-| src/all/comicfury | ja | 8819952928004218630 |  |  | manual | custom_interceptor_or_protocol | src/all/comicfury/src/eu/kanade/tachiyomi/extension/all/comicfury/ComicFury.kt:14 |
-| src/all/comicfury | zh | 6187036261988654925 |  |  | manual | custom_interceptor_or_protocol | src/all/comicfury/src/eu/kanade/tachiyomi/extension/all/comicfury/ComicFury.kt:14 |
-| src/all/comicfury | ru | 2995199135797572970 |  |  | manual | custom_interceptor_or_protocol | src/all/comicfury/src/eu/kanade/tachiyomi/extension/all/comicfury/ComicFury.kt:14 |
-| src/all/comicfury | fi | 6411256237640188165 |  |  | manual | custom_interceptor_or_protocol | src/all/comicfury/src/eu/kanade/tachiyomi/extension/all/comicfury/ComicFury.kt:14 |
-| src/all/comicfury | other | 501810935334397655 |  |  | manual | custom_interceptor_or_protocol | src/all/comicfury/src/eu/kanade/tachiyomi/extension/all/comicfury/ComicFury.kt:14 |
-| src/all/comicfury | other | 2537678488019181229 |  |  | manual | custom_interceptor_or_protocol | src/all/comicfury/src/eu/kanade/tachiyomi/extension/all/comicfury/ComicFury.kt:14 |
+| src/all/comicfury | all | 5182817189941556265 |  | transpiled | passed |  | src/all/comicfury |
+| src/all/comicfury | en | 6251704791239468278 |  | transpiled | passed |  | src/all/comicfury |
+| src/all/comicfury | es | 4984634867953711392 |  | transpiled | passed |  | src/all/comicfury |
+| src/all/comicfury | pt-BR | 8655141799625656041 |  | transpiled | passed |  | src/all/comicfury |
+| src/all/comicfury | de | 7464199493988606175 |  | transpiled | passed |  | src/all/comicfury |
+| src/all/comicfury | fr | 2880365189708146138 |  | transpiled | passed |  | src/all/comicfury |
+| src/all/comicfury | it | 4412608991854703246 |  | transpiled | passed |  | src/all/comicfury |
+| src/all/comicfury | pl | 7974978914502436971 |  | transpiled | passed |  | src/all/comicfury |
+| src/all/comicfury | ja | 8819952928004218630 |  | transpiled | passed |  | src/all/comicfury |
+| src/all/comicfury | zh | 6187036261988654925 |  | transpiled | passed |  | src/all/comicfury |
+| src/all/comicfury | ru | 2995199135797572970 |  | transpiled | passed |  | src/all/comicfury |
+| src/all/comicfury | fi | 6411256237640188165 |  | transpiled | passed |  | src/all/comicfury |
+| src/all/comicfury | other | 501810935334397655 |  | transpiled | passed |  | src/all/comicfury |
+| src/all/comicfury | other | 2537678488019181229 |  | transpiled | passed |  | src/all/comicfury |
 | src/all/comicgrowl | all | 299423548273637501 | comiciviewer |  | blocked | native_bitmap_descramble | lib-multisrc/comiciviewer/src/eu/kanade/tachiyomi/multisrc/comiciviewer/ImageInterceptor.kt:3 |
 | src/all/comicklive | all | 4972933717624256217 |  |  | manual | unresolved_search_request | src/all/comicklive/src/eu/kanade/tachiyomi/extension/all/comicklive/Comick.kt:12 |
-| src/all/comicomoe | ar | 5086884720719915296 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | bg | 4867333330493886170 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | bn | 5771818070748986010 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | ca | 3095020905698703818 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | cs | 1171010610016753962 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | da | 2369664645191754649 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | de | 3396241375451841274 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | el | 5511065944956127583 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | en | 3559700891137241617 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | es | 421001713198839926 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | es-419 | 5793495785431743938 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | fa | 8197032226162363938 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | fi | 6822549393919955296 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | fil | 107972799376904944 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | fr | 2624924122741823168 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | he | 1874051649296932808 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | hi | 3888160485731979410 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | hu | 1386468833470974396 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | id | 5891861694225720576 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | it | 2053987919540385824 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | ja | 1749672723477262856 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | ko | 2318801549902736506 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | lt | 6616993019820292612 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | ms | 8725213074702758357 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | my | 5878366857829717854 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | nl | 8806584878017283070 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | no | 658094791818840145 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | pl | 3424129970076446950 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | pt | 1175733226931421436 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | pt-BR | 1801818749249438203 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | ro | 3521781910117236684 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | ru | 4523578822361273107 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | sr | 7943943413330038950 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | sv | 177006754367946630 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | th | 4874858885982729257 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | tr | 587389454352776298 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | uk | 5142620970762265125 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | vi | 5943829719597742970 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | zh-Hans | 3362126562887981589 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
-| src/all/comicomoe | zh-Hant | 4802499564814580209 |  |  | blocked | native_bitmap_descramble | src/all/comicomoe/src/eu/kanade/tachiyomi/extension/all/comicomoe/Comicomoe.kt:3 |
+| src/all/comicomoe | ar | 5086884720719915296 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | bg | 4867333330493886170 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | bn | 5771818070748986010 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | ca | 3095020905698703818 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | cs | 1171010610016753962 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | da | 2369664645191754649 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | de | 3396241375451841274 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | el | 5511065944956127583 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | en | 3559700891137241617 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | es | 421001713198839926 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | es-419 | 5793495785431743938 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | fa | 8197032226162363938 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | fi | 6822549393919955296 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | fil | 107972799376904944 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | fr | 2624924122741823168 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | he | 1874051649296932808 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | hi | 3888160485731979410 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | hu | 1386468833470974396 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | id | 5891861694225720576 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | it | 2053987919540385824 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | ja | 1749672723477262856 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | ko | 2318801549902736506 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | lt | 6616993019820292612 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | ms | 8725213074702758357 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | my | 5878366857829717854 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | nl | 8806584878017283070 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | no | 658094791818840145 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | pl | 3424129970076446950 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | pt | 1175733226931421436 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | pt-BR | 1801818749249438203 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | ro | 3521781910117236684 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | ru | 4523578822361273107 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | sr | 7943943413330038950 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | sv | 177006754367946630 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | th | 4874858885982729257 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | tr | 587389454352776298 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | uk | 5142620970762265125 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | vi | 5943829719597742970 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | zh-Hans | 3362126562887981589 |  | transpiled | passed |  | src/all/comicomoe |
+| src/all/comicomoe | zh-Hant | 4802499564814580209 |  | transpiled | passed |  | src/all/comicomoe |
 | src/all/comicskingdom | en | 3350274514125477391 |  |  | manual | unresolved_search_request | src/all/comicskingdom/src/eu/kanade/tachiyomi/extension/all/comicskingdom/ComicsKingdom.kt:11 |
 | src/all/comicskingdom | es | 6467305425630534148 |  |  | manual | unresolved_search_request | src/all/comicskingdom/src/eu/kanade/tachiyomi/extension/all/comicskingdom/ComicsKingdom.kt:11 |
 | src/all/comikey | en | 2769857481066602061 |  |  | blocked | blocked_webview | src/all/comikey/src/eu/kanade/tachiyomi/extension/all/comikey/Comikey.kt:249 |
@@ -237,9 +237,9 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | src/all/danbooru | all | 7602260701584916302 |  |  | manual | unresolved_search_request | src/all/danbooru/src/eu/kanade/tachiyomi/extension/all/danbooru/Danbooru.kt:13 |
 | src/all/dbnewhope | all | 909008906078523978 |  |  | manual | unresolved_search_request | src/all/dbnewhope/src/eu/kanade/tachiyomi/extension/all/dbnewhope/DBNewHope.kt:7 |
 | src/all/deviantart | all | 5211324870873630158 |  |  | manual | custom_interceptor_or_protocol | src/all/deviantart/src/eu/kanade/tachiyomi/extension/all/deviantart/DeviantArt.kt:16 |
-| src/all/digimonweb | ja | 8660471815685206424 |  |  | manual | unresolved_search_request | src/all/digimonweb/src/eu/kanade/tachiyomi/extension/all/digimonweb/DigimonWeb.kt:7 |
-| src/all/digimonweb | en | 8468605053315567898 |  |  | manual | unresolved_search_request | src/all/digimonweb/src/eu/kanade/tachiyomi/extension/all/digimonweb/DigimonWeb.kt:7 |
-| src/all/digimonweb | zh | 3133590428988410706 |  |  | manual | unresolved_search_request | src/all/digimonweb/src/eu/kanade/tachiyomi/extension/all/digimonweb/DigimonWeb.kt:7 |
+| src/all/digimonweb | ja | 8660471815685206424 |  | transpiled | passed |  | src/all/digimonweb |
+| src/all/digimonweb | en | 8468605053315567898 |  | transpiled | passed |  | src/all/digimonweb |
+| src/all/digimonweb | zh | 3133590428988410706 |  | transpiled | passed |  | src/all/digimonweb |
 | src/all/dlsite | ja | 6040331647076858586 |  |  | blocked | native_bitmap_descramble | src/all/dlsite/src/eu/kanade/tachiyomi/extension/all/dlsite/PlayInterceptor.kt:3 |
 | src/all/dlsite | en | 4210329134305024062 |  |  | blocked | native_bitmap_descramble | src/all/dlsite/src/eu/kanade/tachiyomi/extension/all/dlsite/PlayInterceptor.kt:3 |
 | src/all/dlsite | zh-Hans | 4143192473289983105 |  |  | blocked | native_bitmap_descramble | src/all/dlsite/src/eu/kanade/tachiyomi/extension/all/dlsite/PlayInterceptor.kt:3 |
@@ -568,48 +568,48 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | src/all/manga18fx | en | 3157287889751723714 | yiimadara | multisrc | passed |  | src/all/manga18fx |
 | src/all/manga18me | all | 1353606378087565589 | yiimadara | multisrc | passed |  | src/all/manga18me |
 | src/all/manga18me | en | 6244055465910932489 | yiimadara | multisrc | passed |  | src/all/manga18me |
-| src/all/mangaball | ar | 5763592680824441822 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | bg | 8745608410209813897 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | bn | 215476983335793342 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | ca | 9084885867242726177 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | cs | 7169636154814402936 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | da | 3523848676838462162 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | de | 1966498126669070992 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | el | 5586454452949519981 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | en | 1448906013733277368 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | es | 2111498029521981284 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | fa | 5041529786391483797 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | fi | 5403969342368317365 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | fr | 4804845656972446863 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | he | 2439898977058946574 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | hi | 3325308670866777803 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | hu | 34408487862399605 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | id | 2825403839562372201 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | it | 3556430745170330371 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | is | 7073775592097997189 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | ja | 3534664804437641640 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | ko | 6595061459576629533 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | kn | 8772354233322170397 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | ml | 4574102257618973368 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | ms | 8221555371810647857 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | ne | 615885128031081811 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | nl | 5484157652338210397 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | no | 3777339391626194173 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | pl | 5768573366655393544 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | pt-BR | 35546023386335815 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | ro | 3357030332736127152 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | ru | 7203647082681930008 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | sk | 8131533018433339643 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | sl | 1966275254426034210 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | sq | 7985165645382797194 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | sr | 4654428466578189678 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | sv | 4940984854904039527 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | ta | 1133911619191823359 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | th | 6778483817278233868 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | tr | 8648105733020574748 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | uk | 6193642890428176406 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | vi | 117702463567484484 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
-| src/all/mangaball | zh | 1555837267200004397 |  |  | manual | unresolved_search_request | src/all/mangaball/src/eu/kanade/tachiyomi/extension/all/mangaball/MangaBall.kt:12 |
+| src/all/mangaball | ar | 5763592680824441822 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | bg | 8745608410209813897 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | bn | 215476983335793342 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | ca | 9084885867242726177 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | cs | 7169636154814402936 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | da | 3523848676838462162 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | de | 1966498126669070992 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | el | 5586454452949519981 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | en | 1448906013733277368 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | es | 2111498029521981284 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | fa | 5041529786391483797 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | fi | 5403969342368317365 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | fr | 4804845656972446863 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | he | 2439898977058946574 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | hi | 3325308670866777803 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | hu | 34408487862399605 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | id | 2825403839562372201 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | it | 3556430745170330371 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | is | 7073775592097997189 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | ja | 3534664804437641640 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | ko | 6595061459576629533 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | kn | 8772354233322170397 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | ml | 4574102257618973368 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | ms | 8221555371810647857 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | ne | 615885128031081811 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | nl | 5484157652338210397 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | no | 3777339391626194173 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | pl | 5768573366655393544 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | pt-BR | 35546023386335815 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | ro | 3357030332736127152 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | ru | 7203647082681930008 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | sk | 8131533018433339643 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | sl | 1966275254426034210 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | sq | 7985165645382797194 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | sr | 4654428466578189678 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | sv | 4940984854904039527 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | ta | 1133911619191823359 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | th | 6778483817278233868 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | tr | 8648105733020574748 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | uk | 6193642890428176406 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | vi | 117702463567484484 |  | transpiled | passed |  | src/all/mangaball |
+| src/all/mangaball | zh | 1555837267200004397 |  | transpiled | passed |  | src/all/mangaball |
 | src/all/mangaclub | ar | 224439213405552464 | mangaverse | multisrc | passed |  | src/all/mangaclub |
 | src/all/mangaclub | de | 7534390656220325659 | mangaverse | multisrc | passed |  | src/all/mangaclub |
 | src/all/mangaclub | en | 2120743680974118208 | mangaverse | multisrc | passed |  | src/all/mangaclub |
@@ -802,11 +802,11 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | src/all/mangaforfree | en | 7450882931813509619 | madara | multisrc | passed |  | src/all/mangaforfree |
 | src/all/mangaforfree | ko | 2115363546279045008 | madara | multisrc | passed |  | src/all/mangaforfree |
 | src/all/mangaforfree | all | 3147518065805706 | madara | multisrc | passed |  | src/all/mangaforfree |
-| src/all/mangalotus | all | 3924233836113798269 |  |  | manual | unresolved_search_request | src/all/mangalotus/src/eu/kanade/tachiyomi/extension/all/mangalotus/MangaLotus.kt:7 |
-| src/all/mangalotus | en | 2494989395865456034 |  |  | manual | unresolved_search_request | src/all/mangalotus/src/eu/kanade/tachiyomi/extension/all/mangalotus/MangaLotus.kt:7 |
-| src/all/mangalotus | ja | 2588058543256741171 |  |  | manual | unresolved_search_request | src/all/mangalotus/src/eu/kanade/tachiyomi/extension/all/mangalotus/MangaLotus.kt:7 |
-| src/all/mangalotus | zh | 2267928987067042626 |  |  | manual | unresolved_search_request | src/all/mangalotus/src/eu/kanade/tachiyomi/extension/all/mangalotus/MangaLotus.kt:7 |
-| src/all/mangalotus | ko | 6509838713522720941 |  |  | manual | unresolved_search_request | src/all/mangalotus/src/eu/kanade/tachiyomi/extension/all/mangalotus/MangaLotus.kt:7 |
+| src/all/mangalotus | all | 3924233836113798269 |  | transpiled | passed |  | src/all/mangalotus |
+| src/all/mangalotus | en | 2494989395865456034 |  | transpiled | passed |  | src/all/mangalotus |
+| src/all/mangalotus | ja | 2588058543256741171 |  | transpiled | passed |  | src/all/mangalotus |
+| src/all/mangalotus | zh | 2267928987067042626 |  | transpiled | passed |  | src/all/mangalotus |
+| src/all/mangalotus | ko | 6509838713522720941 |  | transpiled | passed |  | src/all/mangalotus |
 | src/all/mangamillion | en | 5427621842719614942 |  |  | blocked | blocked_image_crypto | src/all/mangamillion/src/eu/kanade/tachiyomi/extension/all/mangamillion/ImageInterceptor.kt:18 |
 | src/all/mangamillion | zh-TW | 5892305961700928875 |  |  | blocked | blocked_image_crypto | src/all/mangamillion/src/eu/kanade/tachiyomi/extension/all/mangamillion/ImageInterceptor.kt:18 |
 | src/all/mangamillion | th | 2911411952354074492 |  |  | blocked | blocked_image_crypto | src/all/mangamillion/src/eu/kanade/tachiyomi/extension/all/mangamillion/ImageInterceptor.kt:18 |
@@ -940,14 +940,14 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | src/all/mangataro | en | 8358097306709528603 | mangataro |  | manual | unsupported_theme | src/all/mangataro/build.gradle.kts:11 |
 | src/all/mangataro | pt-BR | 1304052096857017174 | mangataro |  | manual | unsupported_theme | src/all/mangataro/build.gradle.kts:11 |
 | src/all/mangataro | it | 2621248926588127083 | mangataro |  | manual | unsupported_theme | src/all/mangataro/build.gradle.kts:11 |
-| src/all/mangatoon | zh | 5676233752760414531 |  |  | manual | unresolved_search_request | src/all/mangatoon/src/eu/kanade/tachiyomi/extension/all/mangatoon/MangaToon.kt:9 |
-| src/all/mangatoon | en | 4795663388852759880 |  |  | manual | unresolved_search_request | src/all/mangatoon/src/eu/kanade/tachiyomi/extension/all/mangatoon/MangaToon.kt:9 |
-| src/all/mangatoon | id | 6572636034693050219 |  |  | manual | unresolved_search_request | src/all/mangatoon/src/eu/kanade/tachiyomi/extension/all/mangatoon/MangaToon.kt:9 |
-| src/all/mangatoon | vi | 6849356311438092898 |  |  | manual | unresolved_search_request | src/all/mangatoon/src/eu/kanade/tachiyomi/extension/all/mangatoon/MangaToon.kt:9 |
-| src/all/mangatoon | es | 958417049187203678 |  |  | manual | unresolved_search_request | src/all/mangatoon/src/eu/kanade/tachiyomi/extension/all/mangatoon/MangaToon.kt:9 |
-| src/all/mangatoon | th | 6266226783871841407 |  |  | manual | unresolved_search_request | src/all/mangatoon/src/eu/kanade/tachiyomi/extension/all/mangatoon/MangaToon.kt:9 |
-| src/all/mangatoon | fr | 6666752184827525866 |  |  | manual | unresolved_search_request | src/all/mangatoon/src/eu/kanade/tachiyomi/extension/all/mangatoon/MangaToon.kt:9 |
-| src/all/mangatoon | pt-BR | 2064722193112934135 |  |  | manual | unresolved_search_request | src/all/mangatoon/src/eu/kanade/tachiyomi/extension/all/mangatoon/MangaToon.kt:9 |
+| src/all/mangatoon | zh | 5676233752760414531 |  | transpiled | passed |  | src/all/mangatoon |
+| src/all/mangatoon | en | 4795663388852759880 |  | transpiled | passed |  | src/all/mangatoon |
+| src/all/mangatoon | id | 6572636034693050219 |  | transpiled | passed |  | src/all/mangatoon |
+| src/all/mangatoon | vi | 6849356311438092898 |  | transpiled | passed |  | src/all/mangatoon |
+| src/all/mangatoon | es | 958417049187203678 |  | transpiled | passed |  | src/all/mangatoon |
+| src/all/mangatoon | th | 6266226783871841407 |  | transpiled | passed |  | src/all/mangatoon |
+| src/all/mangatoon | fr | 6666752184827525866 |  | transpiled | passed |  | src/all/mangatoon |
+| src/all/mangatoon | pt-BR | 2064722193112934135 |  | transpiled | passed |  | src/all/mangatoon |
 | src/all/mangaup | en | 7689478295161479290 |  |  | blocked | blocked_image_crypto | src/all/mangaup/src/eu/kanade/tachiyomi/extension/all/mangaup/ImageInterceptor.kt:18 |
 | src/all/mango | en | 2882993841250976719 |  |  | manual | custom_interceptor_or_protocol | src/all/mango/src/eu/kanade/tachiyomi/extension/all/mango/Mango.kt:15 |
 | src/all/manhuarm | ar | 797946349800265191 | manhuarm |  | blocked | blocked_image_crypto | lib-multisrc/manhuarm/src/eu/kanade/tachiyomi/multisrc/manhuarm/Manhuarm.kt:266 |
@@ -1038,14 +1038,14 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | src/all/nhentaicom | tr | 6423038744951581148 | hentaihand | multisrc | passed |  | src/all/nhentaicom |
 | src/all/nhentaicom | sr | 1001519209586733699 | hentaihand | multisrc | passed |  | src/all/nhentaicom |
 | src/all/nhentaicom | el | 6038464145206378323 | hentaihand | multisrc | passed |  | src/all/nhentaicom |
-| src/all/nhentaito | en | 1911624300824763845 | galleryadults |  | manual | custom_kotlin_override | src/all/nhentaito/src/eu/kanade/tachiyomi/extension/all/nhentaito/NHentaiTo.kt:41 |
-| src/all/nhentaito | ja | 2472948389653215607 | galleryadults |  | manual | custom_kotlin_override | src/all/nhentaito/src/eu/kanade/tachiyomi/extension/all/nhentaito/NHentaiTo.kt:41 |
-| src/all/nhentaito | zh | 79691962210322609 | galleryadults |  | manual | custom_kotlin_override | src/all/nhentaito/src/eu/kanade/tachiyomi/extension/all/nhentaito/NHentaiTo.kt:41 |
-| src/all/nhentaito | ko | 874357157692405334 | galleryadults |  | manual | custom_kotlin_override | src/all/nhentaito/src/eu/kanade/tachiyomi/extension/all/nhentaito/NHentaiTo.kt:41 |
-| src/all/nhentaito | all | 7910220811455615939 | galleryadults |  | manual | custom_kotlin_override | src/all/nhentaito/src/eu/kanade/tachiyomi/extension/all/nhentaito/NHentaiTo.kt:41 |
-| src/all/nhentaiwebsite | en | 4655985745385044320 | galleryadults |  | manual | custom_kotlin_override | src/all/nhentaiwebsite/src/eu/kanade/tachiyomi/extension/all/nhentaiwebsite/NHentaiWebsite.kt:74 |
-| src/all/nhentaiwebsite | ja | 6228596842624000114 | galleryadults |  | manual | custom_kotlin_override | src/all/nhentaiwebsite/src/eu/kanade/tachiyomi/extension/all/nhentaiwebsite/NHentaiWebsite.kt:74 |
-| src/all/nhentaiwebsite | zh | 3013250050770943786 | galleryadults |  | manual | custom_kotlin_override | src/all/nhentaiwebsite/src/eu/kanade/tachiyomi/extension/all/nhentaiwebsite/NHentaiWebsite.kt:74 |
+| src/all/nhentaito | en | 1911624300824763845 | galleryadults | multisrc | passed |  | src/all/nhentaito |
+| src/all/nhentaito | ja | 2472948389653215607 | galleryadults | multisrc | passed |  | src/all/nhentaito |
+| src/all/nhentaito | zh | 79691962210322609 | galleryadults | multisrc | passed |  | src/all/nhentaito |
+| src/all/nhentaito | ko | 874357157692405334 | galleryadults | multisrc | passed |  | src/all/nhentaito |
+| src/all/nhentaito | all | 7910220811455615939 | galleryadults | multisrc | passed |  | src/all/nhentaito |
+| src/all/nhentaiwebsite | en | 4655985745385044320 | galleryadults | multisrc | passed |  | src/all/nhentaiwebsite |
+| src/all/nhentaiwebsite | ja | 6228596842624000114 | galleryadults | multisrc | passed |  | src/all/nhentaiwebsite |
+| src/all/nhentaiwebsite | zh | 3013250050770943786 | galleryadults | multisrc | passed |  | src/all/nhentaiwebsite |
 | src/all/nhentaixxx | en | 1759845183972082995 | galleryadults | multisrc | passed |  | src/all/nhentaixxx |
 | src/all/nhentaixxx | ja | 5939253174175011564 | galleryadults | multisrc | passed |  | src/all/nhentaixxx |
 | src/all/nhentaixxx | zh | 560822675588930101 | galleryadults | multisrc | passed |  | src/all/nhentaixxx |
@@ -1095,14 +1095,14 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | src/all/plumics | fr | 6064081531524027890 |  |  | manual | unresolved_json_mapping | src/all/plumics/src/eu/kanade/tachiyomi/extension/all/plumics/Plumics.kt:9 |
 | src/all/plumics | en | 6032776058439691872 |  |  | manual | unresolved_json_mapping | src/all/plumics/src/eu/kanade/tachiyomi/extension/all/plumics/Plumics.kt:9 |
 | src/all/plumics | es | 70765312798086453 |  |  | manual | unresolved_json_mapping | src/all/plumics/src/eu/kanade/tachiyomi/extension/all/plumics/Plumics.kt:9 |
-| src/all/pornpics | en | 1459635082044256286 |  |  | manual | unresolved_search_request | src/all/pornpics/src/eu/kanade/tachiyomi/extension/all/pornpics/PornPics.kt:12 |
-| src/all/pornpics | zh | 7079014519404224786 |  |  | manual | unresolved_search_request | src/all/pornpics/src/eu/kanade/tachiyomi/extension/all/pornpics/PornPics.kt:12 |
-| src/all/pornpics | es | 2780049974046464526 |  |  | manual | unresolved_search_request | src/all/pornpics/src/eu/kanade/tachiyomi/extension/all/pornpics/PornPics.kt:12 |
-| src/all/pornpics | de | 7525122656976466135 |  |  | manual | unresolved_search_request | src/all/pornpics/src/eu/kanade/tachiyomi/extension/all/pornpics/PornPics.kt:12 |
-| src/all/pornpics | fr | 1811020652695548403 |  |  | manual | unresolved_search_request | src/all/pornpics/src/eu/kanade/tachiyomi/extension/all/pornpics/PornPics.kt:12 |
-| src/all/pornpics | it | 5665224319388354154 |  |  | manual | unresolved_search_request | src/all/pornpics/src/eu/kanade/tachiyomi/extension/all/pornpics/PornPics.kt:12 |
-| src/all/pornpics | ru | 6286909977307030053 |  |  | manual | unresolved_search_request | src/all/pornpics/src/eu/kanade/tachiyomi/extension/all/pornpics/PornPics.kt:12 |
-| src/all/pornpics | ja | 1918812460576284253 |  |  | manual | unresolved_search_request | src/all/pornpics/src/eu/kanade/tachiyomi/extension/all/pornpics/PornPics.kt:12 |
+| src/all/pornpics | en | 1459635082044256286 |  | transpiled | passed |  | src/all/pornpics |
+| src/all/pornpics | zh | 7079014519404224786 |  | transpiled | passed |  | src/all/pornpics |
+| src/all/pornpics | es | 2780049974046464526 |  | transpiled | passed |  | src/all/pornpics |
+| src/all/pornpics | de | 7525122656976466135 |  | transpiled | passed |  | src/all/pornpics |
+| src/all/pornpics | fr | 1811020652695548403 |  | transpiled | passed |  | src/all/pornpics |
+| src/all/pornpics | it | 5665224319388354154 |  | transpiled | passed |  | src/all/pornpics |
+| src/all/pornpics | ru | 6286909977307030053 |  | transpiled | passed |  | src/all/pornpics |
+| src/all/pornpics | ja | 1918812460576284253 |  | transpiled | passed |  | src/all/pornpics |
 | src/all/pornsticky | all | 5052420760211841842 |  |  | manual | unresolved_search_request | src/all/pornsticky/src/eu/kanade/tachiyomi/extension/all/pornsticky/PornSticky.kt:10 |
 | src/all/projectsuki | all | 8965918600406781666 |  |  | manual | unresolved_search_request | src/all/projectsuki/src/eu/kanade/tachiyomi/extension/all/projectsuki/ProjectSuki.kt:11 |
 | src/all/qtoonunoriginal | en | 7737368858056367259 |  |  | manual | unresolved_search_request | src/all/qtoonunoriginal/src/eu/kanade/tachiyomi/extension/all/qtoonunoriginal/QtoonUnoriginal.kt:8 |
@@ -1153,31 +1153,31 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | src/all/sexkomix2 | pt | 4410794784958912887 |  |  | manual | unresolved_search_request | src/all/sexkomix2/src/eu/kanade/tachiyomi/extension/all/sexkomix2/SexKomix2.kt:8 |
 | src/all/sexkomix2 | de | 6301699577565182480 |  |  | manual | unresolved_search_request | src/all/sexkomix2/src/eu/kanade/tachiyomi/extension/all/sexkomix2/SexKomix2.kt:8 |
 | src/all/sexkomix2 | ru | 3754032734031888339 |  |  | manual | unresolved_search_request | src/all/sexkomix2/src/eu/kanade/tachiyomi/extension/all/sexkomix2/SexKomix2.kt:8 |
-| src/all/simplyhentai | en | 298934354390867671 |  |  | manual | unresolved_search_request | src/all/simplyhentai/src/eu/kanade/tachiyomi/extension/all/simplyhentai/SimplyHentai.kt:11 |
-| src/all/simplyhentai | ja | 752674984993743406 |  |  | manual | unresolved_search_request | src/all/simplyhentai/src/eu/kanade/tachiyomi/extension/all/simplyhentai/SimplyHentai.kt:11 |
-| src/all/simplyhentai | zh | 6411097384584116028 |  |  | manual | unresolved_search_request | src/all/simplyhentai/src/eu/kanade/tachiyomi/extension/all/simplyhentai/SimplyHentai.kt:11 |
-| src/all/simplyhentai | ko | 5425671014693930239 |  |  | manual | unresolved_search_request | src/all/simplyhentai/src/eu/kanade/tachiyomi/extension/all/simplyhentai/SimplyHentai.kt:11 |
-| src/all/simplyhentai | es | 666623320329622877 |  |  | manual | unresolved_search_request | src/all/simplyhentai/src/eu/kanade/tachiyomi/extension/all/simplyhentai/SimplyHentai.kt:11 |
-| src/all/simplyhentai | ru | 5942590313591365439 |  |  | manual | unresolved_search_request | src/all/simplyhentai/src/eu/kanade/tachiyomi/extension/all/simplyhentai/SimplyHentai.kt:11 |
-| src/all/simplyhentai | fr | 4451316190554848827 |  |  | manual | unresolved_search_request | src/all/simplyhentai/src/eu/kanade/tachiyomi/extension/all/simplyhentai/SimplyHentai.kt:11 |
-| src/all/simplyhentai | de | 5791709100642569951 |  |  | manual | unresolved_search_request | src/all/simplyhentai/src/eu/kanade/tachiyomi/extension/all/simplyhentai/SimplyHentai.kt:11 |
-| src/all/simplyhentai | it | 9142653224816805805 |  |  | manual | unresolved_search_request | src/all/simplyhentai/src/eu/kanade/tachiyomi/extension/all/simplyhentai/SimplyHentai.kt:11 |
-| src/all/simplyhentai | pl | 2725673328914321866 |  |  | manual | unresolved_search_request | src/all/simplyhentai/src/eu/kanade/tachiyomi/extension/all/simplyhentai/SimplyHentai.kt:11 |
+| src/all/simplyhentai | en | 298934354390867671 |  | transpiled | passed |  | src/all/simplyhentai |
+| src/all/simplyhentai | ja | 752674984993743406 |  | transpiled | passed |  | src/all/simplyhentai |
+| src/all/simplyhentai | zh | 6411097384584116028 |  | transpiled | passed |  | src/all/simplyhentai |
+| src/all/simplyhentai | ko | 5425671014693930239 |  | transpiled | passed |  | src/all/simplyhentai |
+| src/all/simplyhentai | es | 666623320329622877 |  | transpiled | passed |  | src/all/simplyhentai |
+| src/all/simplyhentai | ru | 5942590313591365439 |  | transpiled | passed |  | src/all/simplyhentai |
+| src/all/simplyhentai | fr | 4451316190554848827 |  | transpiled | passed |  | src/all/simplyhentai |
+| src/all/simplyhentai | de | 5791709100642569951 |  | transpiled | passed |  | src/all/simplyhentai |
+| src/all/simplyhentai | it | 9142653224816805805 |  | transpiled | passed |  | src/all/simplyhentai |
+| src/all/simplyhentai | pl | 2725673328914321866 |  | transpiled | passed |  | src/all/simplyhentai |
 | src/all/stashapp | all | 4332882684116196542 |  |  | manual | custom_interceptor_or_protocol | src/all/stashapp/src/eu/kanade/tachiyomi/extension/all/stashapp/StashApp.kt:12 |
 | src/all/susunova | all | 7992964878104442620 |  |  | manual | unresolved_search_request | src/all/susunova/src/eu/kanade/tachiyomi/extension/all/susunova/Susunova.kt:8 |
-| src/all/swarm | en | 7695050792030357361 |  |  | manual | unsupported_crypto_flow | src/all/swarm/src/eu/kanade/tachiyomi/extension/all/swarm/Swarm.kt:14 |
-| src/all/swarm | es | 8371905513614203015 |  |  | manual | unsupported_crypto_flow | src/all/swarm/src/eu/kanade/tachiyomi/extension/all/swarm/Swarm.kt:14 |
-| src/all/swarm | es-419 | 8444178327069169054 |  |  | manual | unsupported_crypto_flow | src/all/swarm/src/eu/kanade/tachiyomi/extension/all/swarm/Swarm.kt:14 |
-| src/all/swarm | fr | 6651925182941355310 |  |  | manual | unsupported_crypto_flow | src/all/swarm/src/eu/kanade/tachiyomi/extension/all/swarm/Swarm.kt:14 |
-| src/all/swarm | id | 2526207649120912532 |  |  | manual | unsupported_crypto_flow | src/all/swarm/src/eu/kanade/tachiyomi/extension/all/swarm/Swarm.kt:14 |
-| src/all/swarm | ko | 3833934207520015622 |  |  | manual | unsupported_crypto_flow | src/all/swarm/src/eu/kanade/tachiyomi/extension/all/swarm/Swarm.kt:14 |
-| src/all/swarm | pl | 7891324774646423787 |  |  | manual | unsupported_crypto_flow | src/all/swarm/src/eu/kanade/tachiyomi/extension/all/swarm/Swarm.kt:14 |
-| src/all/swarm | pt-BR | 2379543450603951409 |  |  | manual | unsupported_crypto_flow | src/all/swarm/src/eu/kanade/tachiyomi/extension/all/swarm/Swarm.kt:14 |
-| src/all/swarm | ru | 4856362822234453672 |  |  | manual | unsupported_crypto_flow | src/all/swarm/src/eu/kanade/tachiyomi/extension/all/swarm/Swarm.kt:14 |
-| src/all/swarm | th | 1130156635017499693 |  |  | manual | unsupported_crypto_flow | src/all/swarm/src/eu/kanade/tachiyomi/extension/all/swarm/Swarm.kt:14 |
-| src/all/swarm | tr | 8800126243432184157 |  |  | manual | unsupported_crypto_flow | src/all/swarm/src/eu/kanade/tachiyomi/extension/all/swarm/Swarm.kt:14 |
-| src/all/swarm | vi | 2686427454710368146 |  |  | manual | unsupported_crypto_flow | src/all/swarm/src/eu/kanade/tachiyomi/extension/all/swarm/Swarm.kt:14 |
-| src/all/swarm | zh | 4054994833878525767 |  |  | manual | unsupported_crypto_flow | src/all/swarm/src/eu/kanade/tachiyomi/extension/all/swarm/Swarm.kt:14 |
+| src/all/swarm | en | 7695050792030357361 |  | transpiled | passed |  | src/all/swarm |
+| src/all/swarm | es | 8371905513614203015 |  | transpiled | passed |  | src/all/swarm |
+| src/all/swarm | es-419 | 8444178327069169054 |  | transpiled | passed |  | src/all/swarm |
+| src/all/swarm | fr | 6651925182941355310 |  | transpiled | passed |  | src/all/swarm |
+| src/all/swarm | id | 2526207649120912532 |  | transpiled | passed |  | src/all/swarm |
+| src/all/swarm | ko | 3833934207520015622 |  | transpiled | passed |  | src/all/swarm |
+| src/all/swarm | pl | 7891324774646423787 |  | transpiled | passed |  | src/all/swarm |
+| src/all/swarm | pt-BR | 2379543450603951409 |  | transpiled | passed |  | src/all/swarm |
+| src/all/swarm | ru | 4856362822234453672 |  | transpiled | passed |  | src/all/swarm |
+| src/all/swarm | th | 1130156635017499693 |  | transpiled | passed |  | src/all/swarm |
+| src/all/swarm | tr | 8800126243432184157 |  | transpiled | passed |  | src/all/swarm |
+| src/all/swarm | vi | 2686427454710368146 |  | transpiled | passed |  | src/all/swarm |
+| src/all/swarm | zh | 4054994833878525767 |  | transpiled | passed |  | src/all/swarm |
 | src/all/swordmangas | es | 1932567923574648765 |  |  | manual | unresolved_search_request | src/all/swordmangas/src/eu/kanade/tachiyomi/extension/all/swordmangas/SwordMangas.kt:8 |
 | src/all/swordmangas | en | 6517303589557585080 |  |  | manual | unresolved_search_request | src/all/swordmangas/src/eu/kanade/tachiyomi/extension/all/swordmangas/SwordMangas.kt:8 |
 | src/all/sxypix | all | 2675708767508746065 |  |  | manual | custom_interceptor_or_protocol | src/all/sxypix/src/eu/kanade/tachiyomi/extension/all/sxypix/SxyPix.kt:12 |
@@ -1193,33 +1193,33 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | src/all/thelibraryofohara | it | 282587253597010652 |  |  | manual | unresolved_search_request | src/all/thelibraryofohara/src/eu/kanade/tachiyomi/extension/all/thelibraryofohara/TheLibraryOfOhara.kt:7 |
 | src/all/thelibraryofohara | ar | 8205252065972088770 |  |  | manual | unresolved_search_request | src/all/thelibraryofohara/src/eu/kanade/tachiyomi/extension/all/thelibraryofohara/TheLibraryOfOhara.kt:7 |
 | src/all/thelibraryofohara | fr | 7219503638837099253 |  |  | manual | unresolved_search_request | src/all/thelibraryofohara/src/eu/kanade/tachiyomi/extension/all/thelibraryofohara/TheLibraryOfOhara.kt:7 |
-| src/all/toomics | en | 7004582542854505662 |  |  | manual | unresolved_search_request | src/all/toomics/src/eu/kanade/tachiyomi/extension/all/toomics/ToomicsGlobal.kt:14 |
-| src/all/toomics | zh-Hans | 2191753978421234924 |  |  | manual | unresolved_search_request | src/all/toomics/src/eu/kanade/tachiyomi/extension/all/toomics/ToomicsGlobal.kt:14 |
-| src/all/toomics | zh-Hant | 371640888113435809 |  |  | manual | unresolved_search_request | src/all/toomics/src/eu/kanade/tachiyomi/extension/all/toomics/ToomicsGlobal.kt:14 |
-| src/all/toomics | es-419 | 7362369816539610504 |  |  | manual | unresolved_search_request | src/all/toomics/src/eu/kanade/tachiyomi/extension/all/toomics/ToomicsGlobal.kt:14 |
-| src/all/toomics | es | 4863693274136077953 |  |  | manual | unresolved_search_request | src/all/toomics/src/eu/kanade/tachiyomi/extension/all/toomics/ToomicsGlobal.kt:14 |
-| src/all/toomics | it | 7652402685655897221 |  |  | manual | unresolved_search_request | src/all/toomics/src/eu/kanade/tachiyomi/extension/all/toomics/ToomicsGlobal.kt:14 |
-| src/all/toomics | de | 4230797637510582729 |  |  | manual | unresolved_search_request | src/all/toomics/src/eu/kanade/tachiyomi/extension/all/toomics/ToomicsGlobal.kt:14 |
-| src/all/toomics | fr | 2289891939341407590 |  |  | manual | unresolved_search_request | src/all/toomics/src/eu/kanade/tachiyomi/extension/all/toomics/ToomicsGlobal.kt:14 |
-| src/all/toomics | pt-BR | 4488498756724948818 |  |  | manual | unresolved_search_request | src/all/toomics/src/eu/kanade/tachiyomi/extension/all/toomics/ToomicsGlobal.kt:14 |
-| src/all/toomics | ja | 7668741560632802530 |  |  | manual | unresolved_search_request | src/all/toomics/src/eu/kanade/tachiyomi/extension/all/toomics/ToomicsGlobal.kt:14 |
-| src/all/toomics | th | 3677217552690782373 |  |  | manual | unresolved_search_request | src/all/toomics/src/eu/kanade/tachiyomi/extension/all/toomics/ToomicsGlobal.kt:14 |
+| src/all/toomics | en | 7004582542854505662 |  | transpiled | passed |  | src/all/toomics |
+| src/all/toomics | zh-Hans | 2191753978421234924 |  | transpiled | passed |  | src/all/toomics |
+| src/all/toomics | zh-Hant | 371640888113435809 |  | transpiled | passed |  | src/all/toomics |
+| src/all/toomics | es-419 | 7362369816539610504 |  | transpiled | passed |  | src/all/toomics |
+| src/all/toomics | es | 4863693274136077953 |  | transpiled | passed |  | src/all/toomics |
+| src/all/toomics | it | 7652402685655897221 |  | transpiled | passed |  | src/all/toomics |
+| src/all/toomics | de | 4230797637510582729 |  | transpiled | passed |  | src/all/toomics |
+| src/all/toomics | fr | 2289891939341407590 |  | transpiled | passed |  | src/all/toomics |
+| src/all/toomics | pt-BR | 4488498756724948818 |  | transpiled | passed |  | src/all/toomics |
+| src/all/toomics | ja | 7668741560632802530 |  | transpiled | passed |  | src/all/toomics |
+| src/all/toomics | th | 3677217552690782373 |  | transpiled | passed |  | src/all/toomics |
 | src/all/toonlook | all | 5739821732870359662 |  |  | blocked | blocked_bitmap_drm | src/all/toonlook/src/eu/kanade/tachiyomi/extension/all/toonlook/ScrambleInterceptor.kt:6 |
 | src/all/toonlook | zh | 5303680762449162883 |  |  | blocked | blocked_bitmap_drm | src/all/toonlook/src/eu/kanade/tachiyomi/extension/all/toonlook/ScrambleInterceptor.kt:6 |
 | src/all/toonlook | en | 8320348786843379620 |  |  | blocked | blocked_bitmap_drm | src/all/toonlook/src/eu/kanade/tachiyomi/extension/all/toonlook/ScrambleInterceptor.kt:6 |
-| src/all/toonspace | en | 1664744658092918162 |  |  | manual | unresolved_search_request | src/all/toonspace/src/eu/kanade/tachiyomi/extension/all/toonspace/ToonSpace.kt:7 |
-| src/all/toonspace | fr | 3722538334199058834 |  |  | manual | unresolved_search_request | src/all/toonspace/src/eu/kanade/tachiyomi/extension/all/toonspace/ToonSpace.kt:7 |
-| src/all/toonspace | es | 1549886612483247633 |  |  | manual | unresolved_search_request | src/all/toonspace/src/eu/kanade/tachiyomi/extension/all/toonspace/ToonSpace.kt:7 |
-| src/all/toonspace | de | 2376621202371548440 |  |  | manual | unresolved_search_request | src/all/toonspace/src/eu/kanade/tachiyomi/extension/all/toonspace/ToonSpace.kt:7 |
-| src/all/toonspace | it | 2322482969267268972 |  |  | manual | unresolved_search_request | src/all/toonspace/src/eu/kanade/tachiyomi/extension/all/toonspace/ToonSpace.kt:7 |
-| src/all/toonspace | tr | 252822661917673438 |  |  | manual | unresolved_search_request | src/all/toonspace/src/eu/kanade/tachiyomi/extension/all/toonspace/ToonSpace.kt:7 |
-| src/all/toonspace | pt | 1019725162419810738 |  |  | manual | unresolved_search_request | src/all/toonspace/src/eu/kanade/tachiyomi/extension/all/toonspace/ToonSpace.kt:7 |
-| src/all/toonspace | ja | 2881599016959747917 |  |  | manual | unresolved_search_request | src/all/toonspace/src/eu/kanade/tachiyomi/extension/all/toonspace/ToonSpace.kt:7 |
-| src/all/toonspace | zh | 8326536148744976349 |  |  | manual | unresolved_search_request | src/all/toonspace/src/eu/kanade/tachiyomi/extension/all/toonspace/ToonSpace.kt:7 |
-| src/all/toonspace | ko | 1488301455445452024 |  |  | manual | unresolved_search_request | src/all/toonspace/src/eu/kanade/tachiyomi/extension/all/toonspace/ToonSpace.kt:7 |
-| src/all/toonspace | ar | 1599588948828389059 |  |  | manual | unresolved_search_request | src/all/toonspace/src/eu/kanade/tachiyomi/extension/all/toonspace/ToonSpace.kt:7 |
-| src/all/toonspace | ru | 1621033175199357788 |  |  | manual | unresolved_search_request | src/all/toonspace/src/eu/kanade/tachiyomi/extension/all/toonspace/ToonSpace.kt:7 |
-| src/all/toonspace | uk | 7837548554751679394 |  |  | manual | unresolved_search_request | src/all/toonspace/src/eu/kanade/tachiyomi/extension/all/toonspace/ToonSpace.kt:7 |
+| src/all/toonspace | en | 1664744658092918162 |  | transpiled | passed |  | src/all/toonspace |
+| src/all/toonspace | fr | 3722538334199058834 |  | transpiled | passed |  | src/all/toonspace |
+| src/all/toonspace | es | 1549886612483247633 |  | transpiled | passed |  | src/all/toonspace |
+| src/all/toonspace | de | 2376621202371548440 |  | transpiled | passed |  | src/all/toonspace |
+| src/all/toonspace | it | 2322482969267268972 |  | transpiled | passed |  | src/all/toonspace |
+| src/all/toonspace | tr | 252822661917673438 |  | transpiled | passed |  | src/all/toonspace |
+| src/all/toonspace | pt | 1019725162419810738 |  | transpiled | passed |  | src/all/toonspace |
+| src/all/toonspace | ja | 2881599016959747917 |  | transpiled | passed |  | src/all/toonspace |
+| src/all/toonspace | zh | 8326536148744976349 |  | transpiled | passed |  | src/all/toonspace |
+| src/all/toonspace | ko | 1488301455445452024 |  | transpiled | passed |  | src/all/toonspace |
+| src/all/toonspace | ar | 1599588948828389059 |  | transpiled | passed |  | src/all/toonspace |
+| src/all/toonspace | ru | 1621033175199357788 |  | transpiled | passed |  | src/all/toonspace |
+| src/all/toonspace | uk | 7837548554751679394 |  | transpiled | passed |  | src/all/toonspace |
 | src/all/toonsutra | en | 8744370575262715547 |  |  | blocked | blocked_webview | src/all/toonsutra/src/eu/kanade/tachiyomi/extension/all/toonsutra/Toonsutra.kt:333 |
 | src/all/toonsutra | hi | 8816744463756298750 |  |  | blocked | blocked_webview | src/all/toonsutra/src/eu/kanade/tachiyomi/extension/all/toonsutra/Toonsutra.kt:333 |
 | src/all/toonsutra | ta | 7517155222716094461 |  |  | blocked | blocked_webview | src/all/toonsutra/src/eu/kanade/tachiyomi/extension/all/toonsutra/Toonsutra.kt:333 |
@@ -1241,96 +1241,96 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | src/all/webcomics | pt | 3396104446323720599 |  |  | manual | unresolved_search_request | src/all/webcomics/src/eu/kanade/tachiyomi/extension/all/webcomics/Webcomics.kt:10 |
 | src/all/webcomics | es | 8965174723997547979 |  |  | manual | unresolved_search_request | src/all/webcomics/src/eu/kanade/tachiyomi/extension/all/webcomics/Webcomics.kt:10 |
 | src/all/webcomics | id | 1203016038113719139 |  |  | manual | unresolved_search_request | src/all/webcomics/src/eu/kanade/tachiyomi/extension/all/webcomics/Webcomics.kt:10 |
-| src/all/webtoons | en | 2522335540328470744 |  |  | manual | custom_interceptor_or_protocol | src/all/webtoons/src/eu/kanade/tachiyomi/extension/all/webtoons/Webtoons.kt:18 |
-| src/all/webtoons | id | 8749627068478740298 |  |  | manual | custom_interceptor_or_protocol | src/all/webtoons/src/eu/kanade/tachiyomi/extension/all/webtoons/Webtoons.kt:18 |
-| src/all/webtoons | th | 3330861233813615504 |  |  | manual | custom_interceptor_or_protocol | src/all/webtoons/src/eu/kanade/tachiyomi/extension/all/webtoons/Webtoons.kt:18 |
-| src/all/webtoons | es | 8664735734660636295 |  |  | manual | custom_interceptor_or_protocol | src/all/webtoons/src/eu/kanade/tachiyomi/extension/all/webtoons/Webtoons.kt:18 |
-| src/all/webtoons | fr | 8251758253314457060 |  |  | manual | custom_interceptor_or_protocol | src/all/webtoons/src/eu/kanade/tachiyomi/extension/all/webtoons/Webtoons.kt:18 |
-| src/all/webtoons | zh-Hant | 2959982438613576472 |  |  | manual | custom_interceptor_or_protocol | src/all/webtoons/src/eu/kanade/tachiyomi/extension/all/webtoons/Webtoons.kt:18 |
-| src/all/webtoons | de | 1486822823904297379 |  |  | manual | custom_interceptor_or_protocol | src/all/webtoons/src/eu/kanade/tachiyomi/extension/all/webtoons/Webtoons.kt:18 |
+| src/all/webtoons | en | 2522335540328470744 |  | transpiled | passed |  | src/all/webtoons |
+| src/all/webtoons | id | 8749627068478740298 |  | transpiled | passed |  | src/all/webtoons |
+| src/all/webtoons | th | 3330861233813615504 |  | transpiled | passed |  | src/all/webtoons |
+| src/all/webtoons | es | 8664735734660636295 |  | transpiled | passed |  | src/all/webtoons |
+| src/all/webtoons | fr | 8251758253314457060 |  | transpiled | passed |  | src/all/webtoons |
+| src/all/webtoons | zh-Hant | 2959982438613576472 |  | transpiled | passed |  | src/all/webtoons |
+| src/all/webtoons | de | 1486822823904297379 |  | transpiled | passed |  | src/all/webtoons |
 | src/all/wporncomics | en | 2555495058304439161 |  |  | manual | unresolved_search_request | src/all/wporncomics/src/eu/kanade/tachiyomi/extension/all/wporncomics/WPornComics.kt:8 |
 | src/all/wporncomics | es | 3661918030267653994 |  |  | manual | unresolved_search_request | src/all/wporncomics/src/eu/kanade/tachiyomi/extension/all/wporncomics/WPornComics.kt:8 |
 | src/all/wporncomics | de | 1810187643746473865 |  |  | manual | unresolved_search_request | src/all/wporncomics/src/eu/kanade/tachiyomi/extension/all/wporncomics/WPornComics.kt:8 |
 | src/all/wporncomics | pt-BR | 3749483823976324570 |  |  | manual | unresolved_search_request | src/all/wporncomics/src/eu/kanade/tachiyomi/extension/all/wporncomics/WPornComics.kt:8 |
 | src/all/xarthunter | all | 7425515716363969566 | masonry | multisrc | passed |  | src/all/xarthunter |
 | src/all/xasiatalbums | all | 7187893778775685546 |  |  | manual | unresolved_search_request | src/all/xasiatalbums/src/eu/kanade/tachiyomi/extension/all/xasiatalbums/XAsiatAlbums.kt:8 |
-| src/all/xcomic | all | 7503768123990313103 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | en | 1951931397842101209 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | fr | 2216072015554312879 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | es | 572420542053895720 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | es-419 | 6439485858797526203 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | pt | 8533093209370387548 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | pt-BR | 1660243857802336382 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | ja | 8216866031691391623 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | ko | 6880113725177268823 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | zh | 2745995474917358674 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | zh-Hant | 7613068814739763778 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | ru | 6988172276198305441 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | id | 3342417417593468107 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | af | 5728564989597951801 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | sq | 5553485924656356372 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | ar | 1056878809650357054 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | az | 5327289751828743191 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | be | 7523608306021299096 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | bn | 6254472971589097316 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | bg | 2273537187174793317 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | my | 4724913414181893079 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | km | 7688084400938949137 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | ca | 1397059280149027571 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | ceb | 6682070255174061291 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | hr | 2613927518629217319 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | cs | 4176156175816655300 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | cv | 7194363928743278896 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | da | 4542123677259112068 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | nl | 5159790660090858526 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | et | 4237179401763840936 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | eo | 2125420972287630427 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | eu | 8171598833682246858 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | fil | 5444937582138684030 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | fi | 4278174372753762939 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | ka | 1259989312146662534 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | de | 780073044470059268 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | el | 2610384477305802087 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | gu | 1260385570722906246 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | he | 1981608347047307401 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | hi | 3943603818795183482 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | hu | 1768336766100079834 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | is | 8671928911161063890 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | ga | 6247109808466815737 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | gl | 39492592969752036 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | it | 7006606499227655211 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | jv | 9103598443106676547 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | kk | 5662825458844463537 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | la | 5513250945759736859 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | lv | 5873548813612603937 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | lt | 7669766997961625074 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | ms | 7225841250679865793 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | ml | 9161882230332210842 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | mr | 8815142912334455952 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | mo | 2785458817444909955 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | mn | 2969083037541457169 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | ne | 7708594112065781714 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | no | 2990284342797257304 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | fa | 771703135489548626 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | pl | 847318645250524482 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | ro | 4676314052275465233 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | sr | 3866187795273682124 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | sh | 2763632522440069842 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | ss | 2334798442696489929 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | si | 837476130197093292 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | sk | 2930316817181494078 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | sl | 340134905673471737 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | sv | 5793474496376459492 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | ta | 5554000687864573164 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | te | 3308329928237254709 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | th | 6507587179337765602 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | tr | 6593451456647607548 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | uk | 2213301583269440589 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | ur | 1367173742044652281 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | uz | 2649592580793982649 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | vi | 4245057044546585936 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | zu | 7623598553676151454 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
-| src/all/xcomic | other | 2042352429095291511 |  |  | manual | custom_interceptor_or_protocol | src/all/xcomic/src/eu/kanade/tachiyomi/extension/all/xcomic/XCOMIC.kt:16 |
+| src/all/xcomic | all | 7503768123990313103 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | en | 1951931397842101209 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | fr | 2216072015554312879 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | es | 572420542053895720 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | es-419 | 6439485858797526203 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | pt | 8533093209370387548 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | pt-BR | 1660243857802336382 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | ja | 8216866031691391623 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | ko | 6880113725177268823 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | zh | 2745995474917358674 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | zh-Hant | 7613068814739763778 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | ru | 6988172276198305441 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | id | 3342417417593468107 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | af | 5728564989597951801 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | sq | 5553485924656356372 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | ar | 1056878809650357054 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | az | 5327289751828743191 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | be | 7523608306021299096 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | bn | 6254472971589097316 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | bg | 2273537187174793317 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | my | 4724913414181893079 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | km | 7688084400938949137 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | ca | 1397059280149027571 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | ceb | 6682070255174061291 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | hr | 2613927518629217319 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | cs | 4176156175816655300 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | cv | 7194363928743278896 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | da | 4542123677259112068 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | nl | 5159790660090858526 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | et | 4237179401763840936 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | eo | 2125420972287630427 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | eu | 8171598833682246858 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | fil | 5444937582138684030 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | fi | 4278174372753762939 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | ka | 1259989312146662534 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | de | 780073044470059268 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | el | 2610384477305802087 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | gu | 1260385570722906246 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | he | 1981608347047307401 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | hi | 3943603818795183482 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | hu | 1768336766100079834 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | is | 8671928911161063890 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | ga | 6247109808466815737 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | gl | 39492592969752036 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | it | 7006606499227655211 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | jv | 9103598443106676547 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | kk | 5662825458844463537 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | la | 5513250945759736859 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | lv | 5873548813612603937 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | lt | 7669766997961625074 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | ms | 7225841250679865793 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | ml | 9161882230332210842 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | mr | 8815142912334455952 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | mo | 2785458817444909955 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | mn | 2969083037541457169 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | ne | 7708594112065781714 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | no | 2990284342797257304 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | fa | 771703135489548626 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | pl | 847318645250524482 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | ro | 4676314052275465233 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | sr | 3866187795273682124 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | sh | 2763632522440069842 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | ss | 2334798442696489929 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | si | 837476130197093292 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | sk | 2930316817181494078 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | sl | 340134905673471737 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | sv | 5793474496376459492 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | ta | 5554000687864573164 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | te | 3308329928237254709 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | th | 6507587179337765602 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | tr | 6593451456647607548 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | uk | 2213301583269440589 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | ur | 1367173742044652281 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | uz | 2649592580793982649 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | vi | 4245057044546585936 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | zu | 7623598553676151454 |  | transpiled | passed |  | src/all/xcomic |
+| src/all/xcomic | other | 2042352429095291511 |  | transpiled | passed |  | src/all/xcomic |
 | src/all/xiutaku | all | 6520733892888572506 |  |  | manual | unresolved_selectors | src/all/xiutaku/src/eu/kanade/tachiyomi/extension/all/xiutaku/Xiutaku.kt:8 |
 | src/all/xkcd | en | 1538249443376436084 |  |  | manual | custom_interceptor_or_protocol | src/all/xkcd/src/eu/kanade/tachiyomi/extension/all/xkcd/Xkcd.kt:13 |
 | src/all/xkcd | es | 6901469937775055420 |  |  | manual | custom_interceptor_or_protocol | src/all/xkcd/src/eu/kanade/tachiyomi/extension/all/xkcd/Xkcd.kt:13 |
@@ -1339,12 +1339,12 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | src/all/xkcd | ru | 3742763978853704441 |  |  | manual | custom_interceptor_or_protocol | src/all/xkcd/src/eu/kanade/tachiyomi/extension/all/xkcd/Xkcd.kt:13 |
 | src/all/yabai | all | 1928970119194827182 |  |  | blocked | blocked_antibot_pow | src/all/yabai/src/eu/kanade/tachiyomi/extension/all/yabai/DDosGuardInterceptor.kt:14 |
 | src/all/yaoihavenreborn | all | 538861751925275125 |  |  | manual | unresolved_search_request | src/all/yaoihavenreborn/src/eu/kanade/tachiyomi/extension/all/yaoihavenreborn/YaoiHavenReborn.kt:7 |
-| src/all/yaoimangaonline | all | 7988826691692266469 |  |  | manual | unresolved_search_request | src/all/yaoimangaonline/src/eu/kanade/tachiyomi/extension/all/yaoimangaonline/YaoiMangaOnline.kt:7 |
-| src/all/yaoimangaonline | en | 9170758785588278310 |  |  | manual | unresolved_search_request | src/all/yaoimangaonline/src/eu/kanade/tachiyomi/extension/all/yaoimangaonline/YaoiMangaOnline.kt:7 |
-| src/all/yaoimangaonline | ja | 538554294784343580 |  |  | manual | unresolved_search_request | src/all/yaoimangaonline/src/eu/kanade/tachiyomi/extension/all/yaoimangaonline/YaoiMangaOnline.kt:7 |
-| src/all/yaoimangaonline | zh | 5333366346732866061 |  |  | manual | unresolved_search_request | src/all/yaoimangaonline/src/eu/kanade/tachiyomi/extension/all/yaoimangaonline/YaoiMangaOnline.kt:7 |
-| src/all/yaoimangaonline | ko | 5411991591973083095 |  |  | manual | unresolved_search_request | src/all/yaoimangaonline/src/eu/kanade/tachiyomi/extension/all/yaoimangaonline/YaoiMangaOnline.kt:7 |
-| src/all/yaoimangaonline | es | 6023955409820928295 |  |  | manual | unresolved_search_request | src/all/yaoimangaonline/src/eu/kanade/tachiyomi/extension/all/yaoimangaonline/YaoiMangaOnline.kt:7 |
+| src/all/yaoimangaonline | all | 7988826691692266469 |  | transpiled | passed |  | src/all/yaoimangaonline |
+| src/all/yaoimangaonline | en | 9170758785588278310 |  | transpiled | passed |  | src/all/yaoimangaonline |
+| src/all/yaoimangaonline | ja | 538554294784343580 |  | transpiled | passed |  | src/all/yaoimangaonline |
+| src/all/yaoimangaonline | zh | 5333366346732866061 |  | transpiled | passed |  | src/all/yaoimangaonline |
+| src/all/yaoimangaonline | ko | 5411991591973083095 |  | transpiled | passed |  | src/all/yaoimangaonline |
+| src/all/yaoimangaonline | es | 6023955409820928295 |  | transpiled | passed |  | src/all/yaoimangaonline |
 | src/all/yaoime | en | 3681435886557602253 |  |  | blocked | blocked_signed_reader | src/all/yaoime/src/eu/kanade/tachiyomi/extension/all/yaoime/YaoiMe.kt:194 |
 | src/all/yaoime | ja | 684979558971387583 |  |  | blocked | blocked_signed_reader | src/all/yaoime/src/eu/kanade/tachiyomi/extension/all/yaoime/YaoiMe.kt:194 |
 | src/all/yaoime | zh | 5795748004620209296 |  |  | blocked | blocked_signed_reader | src/all/yaoime/src/eu/kanade/tachiyomi/extension/all/yaoime/YaoiMe.kt:194 |
@@ -1368,11 +1368,11 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | src/all/yaoime | de | 2168411991469853368 |  |  | blocked | blocked_signed_reader | src/all/yaoime/src/eu/kanade/tachiyomi/extension/all/yaoime/YaoiMe.kt:194 |
 | src/all/yaoime | fa | 2307425329251826653 |  |  | blocked | blocked_signed_reader | src/all/yaoime/src/eu/kanade/tachiyomi/extension/all/yaoime/YaoiMe.kt:194 |
 | src/all/yaoime | pt-BR | 539129098615592048 |  |  | blocked | blocked_signed_reader | src/all/yaoime/src/eu/kanade/tachiyomi/extension/all/yaoime/YaoiMe.kt:194 |
-| src/all/yellownote | zh-Hans | 170542391855030753 |  |  | manual | custom_interceptor_or_protocol | src/all/yellownote/src/eu/kanade/tachiyomi/extension/all/yellownote/YellowNote.kt:13 |
-| src/all/yellownote | zh-Hant | 4899554363948814001 |  |  | manual | custom_interceptor_or_protocol | src/all/yellownote/src/eu/kanade/tachiyomi/extension/all/yellownote/YellowNote.kt:13 |
-| src/all/yellownote | en | 6844007153169388830 |  |  | manual | custom_interceptor_or_protocol | src/all/yellownote/src/eu/kanade/tachiyomi/extension/all/yellownote/YellowNote.kt:13 |
-| src/all/yellownote | es | 385228898502560286 |  |  | manual | custom_interceptor_or_protocol | src/all/yellownote/src/eu/kanade/tachiyomi/extension/all/yellownote/YellowNote.kt:13 |
-| src/all/yellownote | ko | 7263133157381353850 |  |  | manual | custom_interceptor_or_protocol | src/all/yellownote/src/eu/kanade/tachiyomi/extension/all/yellownote/YellowNote.kt:13 |
+| src/all/yellownote | zh-Hans | 170542391855030753 |  | transpiled | passed |  | src/all/yellownote |
+| src/all/yellownote | zh-Hant | 4899554363948814001 |  | transpiled | passed |  | src/all/yellownote |
+| src/all/yellownote | en | 6844007153169388830 |  | transpiled | passed |  | src/all/yellownote |
+| src/all/yellownote | es | 385228898502560286 |  | transpiled | passed |  | src/all/yellownote |
+| src/all/yellownote | ko | 7263133157381353850 |  | transpiled | passed |  | src/all/yellownote |
 | src/all/yespornpics | all | 7565626369772015997 |  |  | manual | unresolved_search_request | src/all/yespornpics/src/eu/kanade/tachiyomi/extension/all/yespornpics/YesPornPics.kt:7 |
 | src/all/yskcomics | ar | 9170389107417152397 |  |  | manual | unresolved_json_mapping | src/all/yskcomics/src/eu/kanade/tachiyomi/extension/all/yskcomics/YSKComics.kt:7 |
 | src/all/yskcomics | en | 177448809266948921 |  |  | manual | unresolved_json_mapping | src/all/yskcomics/src/eu/kanade/tachiyomi/extension/all/yskcomics/YSKComics.kt:7 |
@@ -1381,7 +1381,7 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | src/ar/alkhariqun | ar | 7404661068058856786 |  |  | manual | unresolved_selectors | src/ar/alkhariqun/src/eu/kanade/tachiyomi/extension/ar/alkhariqun/Alkhariqun.kt:8 |
 | src/ar/anyonemanga | ar | 2056490261402651047 | madara | multisrc | passed |  | src/ar/anyonemanga |
 | src/ar/arabmanhwa | ar | 5823096631874106406 |  | transpiled | passed |  | src/ar/arabmanhwa |
-| src/ar/arabshentai | ar | 3472625749271868375 |  |  | manual | unresolved_selectors | src/ar/arabshentai/src/eu/kanade/tachiyomi/extension/ar/arabshentai/ArabsHentai.kt:9 |
+| src/ar/arabshentai | ar | 3472625749271868375 |  | transpiled | passed |  | src/ar/arabshentai |
 | src/ar/arabtaku | ar | 9180348693074415031 | mangathemesia | multisrc | passed |  | src/ar/arabtaku |
 | src/ar/arabtoons | ar | 2424761902286195560 |  |  | manual | unresolved_search_request | src/ar/arabtoons/src/eu/kanade/tachiyomi/extension/ar/arabtoons/ArabToons.kt:7 |
 | src/ar/arbxcomix | ar | 6405758918736185117 | madara | multisrc | passed |  | src/ar/arbxcomix |
@@ -1792,7 +1792,7 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | src/en/porncomix | en | 6627320413337959683 |  |  | manual | unresolved_selectors | src/en/porncomix/src/eu/kanade/tachiyomi/extension/en/porncomix/PornComix.kt:7 |
 | src/en/pornhwa18 | en | 4714693291518819083 |  |  | manual | unresolved_json_mapping | src/en/pornhwa18/src/eu/kanade/tachiyomi/extension/en/pornhwa18/Pornhwa18.kt:7 |
 | src/en/pornhwadbreader | en | 2192193647376309998 |  |  | manual | unresolved_search_request | src/en/pornhwadbreader/src/eu/kanade/tachiyomi/extension/en/pornhwadbreader/PornhwadbReader.kt:7 |
-| src/en/pornhwame | en | 4964211766486203362 |  |  | manual | unresolved_search_request | src/en/pornhwame/src/eu/kanade/tachiyomi/extension/en/pornhwame/PornhwaMe.kt:7 |
+| src/en/pornhwame | en | 4964211766486203362 |  | transpiled | passed |  | src/en/pornhwame |
 | src/en/pornhwaz | en | 2311025425739352818 | madara | multisrc | passed |  | src/en/pornhwaz |
 | src/en/qiscans | en | 5806040666300479660 | ezmanhwa |  | manual | unsupported_theme | src/en/qiscans/build.gradle.kts:11 |
 | src/en/questionablecontent | en | 5564060716297760161 |  |  | manual | custom_interceptor_or_protocol | src/en/questionablecontent/src/eu/kanade/tachiyomi/extension/en/questionablecontent/QuestionableContent.kt:13 |
@@ -1962,7 +1962,7 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | src/es/hadesnofansub | es | 8311505150576608267 | madara | multisrc | passed |  | src/es/hadesnofansub |
 | src/es/heavenmanga | es | 1872740333369520717 |  |  | manual | unresolved_selectors | src/es/heavenmanga/src/eu/kanade/tachiyomi/extension/es/heavenmanga/HeavenManga.kt:8 |
 | src/es/hentaimode | es | 5208759847357095642 |  |  | manual | unresolved_selectors | src/es/hentaimode/src/eu/kanade/tachiyomi/extension/es/hentaimode/HentaiMode.kt:8 |
-| src/es/hibonblscanlation | es | 6836697941845374072 | zeistmanga |  | manual | custom_kotlin_override | src/es/hibonblscanlation/src/eu/kanade/tachiyomi/extension/es/hibonblscanlation/HibonBlScanlation.kt:64 |
+| src/es/hibonblscanlation | es | 6836697941845374072 | zeistmanga |  | manual | custom_kotlin_override | src/es/hibonblscanlation/src/eu/kanade/tachiyomi/extension/es/hibonblscanlation/HibonBlScanlation.kt:61 |
 | src/es/hmanga | es | 6583644309098281299 |  |  | manual | unresolved_search_request | src/es/hmanga/src/eu/kanade/tachiyomi/extension/es/hmanga/HManga.kt:7 |
 | src/es/homocdrs | es | 4240915782000403343 |  |  | manual | custom_interceptor_or_protocol | src/es/homocdrs/src/eu/kanade/tachiyomi/extension/es/homocdrs/HOMOcdrs.kt:9 |
 | src/es/houseofotakus | es | 1968531533450563052 | madara | multisrc | passed |  | src/es/houseofotakus |
@@ -2479,7 +2479,7 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | src/pt/hipertoon | pt-BR | 977626289899996655 | hiper |  | blocked | blocked_webview | lib-multisrc/hiper/src/eu/kanade/tachiyomi/multisrc/hiper/Hiper.kt:225 |
 | src/pt/horahentai | pt-BR | 542325806354392983 |  |  | manual | unresolved_search_request | src/pt/horahentai/src/eu/kanade/tachiyomi/extension/pt/horahentai/HoraHentai.kt:9 |
 | src/pt/hotcabaretscan | pt-BR | 8778000927023046626 | madara |  | manual | custom_kotlin_override | src/pt/hotcabaretscan/src/eu/kanade/tachiyomi/extension/pt/hotcabaretscan/HotCabaretScan.kt:6 |
-| src/pt/hqdesexo | pt-BR | 856181348034023716 |  |  | manual | unresolved_search_request | src/pt/hqdesexo/src/eu/kanade/tachiyomi/extension/pt/hqdesexo/HqDeSexo.kt:9 |
+| src/pt/hqdesexo | pt-BR | 856181348034023716 |  |  | manual | unresolved_selectors | src/pt/hqdesexo/src/eu/kanade/tachiyomi/extension/pt/hqdesexo/HqDeSexo.kt:9 |
 | src/pt/hqnow | pt-BR | 1639829368022947378 |  |  | manual | custom_interceptor_or_protocol | src/pt/hqnow/src/eu/kanade/tachiyomi/extension/pt/hqnow/HQNow.kt:8 |
 | src/pt/huntersscans | pt-BR | 7310576253330700902 | madara |  | manual | custom_kotlin_override | src/pt/huntersscans/src/eu/kanade/tachiyomi/extension/pt/huntersscans/HuntersScans.kt:21 |
 | src/pt/imperiodabritannia | pt-BR | 7355004027880350247 | mangotheme | multisrc | passed |  | src/pt/imperiodabritannia |
@@ -2515,7 +2515,7 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | src/pt/mrtenzus | pt-BR | 4272456161813617008 | madara | multisrc | passed |  | src/pt/mrtenzus |
 | src/pt/mugiwarasoficial | pt-BR | 5560103996308474844 | aurora |  | manual | access_challenge | src/pt/mugiwarasoficial/src/eu/kanade/tachiyomi/extension/pt/mugiwarasoficial/MugiwarasOficial.kt:1 |
 | src/pt/muitohentai | pt-BR | 1062606379654091909 |  |  | manual | custom_page_logic | src/pt/muitohentai/src/eu/kanade/tachiyomi/extension/pt/muitohentai/MuitoHentai.kt:8 |
-| src/pt/mundohentai | pt-BR | 141171756957474060 |  |  | manual | unresolved_search_request | src/pt/mundohentai/src/eu/kanade/tachiyomi/extension/pt/mundohentai/MundoHentai.kt:9 |
+| src/pt/mundohentai | pt-BR | 141171756957474060 |  |  | manual | unresolved_selectors | src/pt/mundohentai/src/eu/kanade/tachiyomi/extension/pt/mundohentai/MundoHentai.kt:9 |
 | src/pt/nebulosascan | pt-BR | 1410750574939174515 | madara | multisrc | passed |  | src/pt/nebulosascan |
 | src/pt/nexusmangas | pt-BR | 3647960912061862872 |  |  | manual | custom_interceptor_or_protocol | src/pt/nexusmangas/src/eu/kanade/tachiyomi/extension/pt/nexusmangas/NexusMangas.kt:10 |
 | src/pt/ninjascan | pt-BR | 4392067503694697213 | madara | multisrc | passed |  | src/pt/ninjascan |
@@ -2791,7 +2791,7 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | src/vi/luvaholic | vi | 1369379704953903278 |  |  | blocked | blocked_webview | src/vi/luvaholic/src/eu/kanade/tachiyomi/extension/vi/luvaholic/Luvaholic.kt:54 |
 | src/vi/luvevaland | vi | 4980383988041274982 |  |  | manual | custom_interceptor_or_protocol | src/vi/luvevaland/src/eu/kanade/tachiyomi/extension/vi/luvevaland/LuvEvaLand.kt:8 |
 | src/vi/lxhentai | vi | 6495630445796108150 |  |  | manual | unresolved_search_request | src/vi/lxhentai/src/eu/kanade/tachiyomi/extension/vi/lxhentai/LxHentai.kt:12 |
-| src/vi/lxmangaorg | vi | 2252098186268656747 |  |  | manual | unresolved_search_request | src/vi/lxmangaorg/src/eu/kanade/tachiyomi/extension/vi/lxmangaorg/LxMangaOrg.kt:9 |
+| src/vi/lxmangaorg | vi | 2252098186268656747 |  |  | manual | unresolved_selectors | src/vi/lxmangaorg/src/eu/kanade/tachiyomi/extension/vi/lxmangaorg/LxMangaOrg.kt:9 |
 | src/vi/mangamori | vi | 5806092734120749569 |  |  | blocked | native_bitmap_descramble | src/vi/mangamori/src/eu/kanade/tachiyomi/extension/vi/mangamori/ImageInterceptor.kt:3 |
 | src/vi/medamtruyen | vi | 1359904074588349344 | koi |  | manual | unsupported_crypto_flow | src/vi/medamtruyen/src/eu/kanade/tachiyomi/extension/vi/medamtruyen/MeDamTruyen.kt:1 |
 | src/vi/mehentai | vi | 1503074002208879050 | manhwaz |  | manual | unsupported_theme | src/vi/mehentai/build.gradle.kts:11 |
@@ -2847,21 +2847,21 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | src/vi/yurigarden | vi | 2167942958141879673 |  |  | blocked | native_bitmap_descramble | src/vi/yurigarden/src/eu/kanade/tachiyomi/extension/vi/yurigarden/ImageDescrambler.kt:3 |
 | src/vi/yurineko | vi | 4413681066613655890 |  |  | manual | custom_interceptor_or_protocol | src/vi/yurineko/src/eu/kanade/tachiyomi/extension/vi/yurineko/ImageDecryptor.kt:6 |
 | src/vi/zettruyen | vi | 893747327087652119 |  |  | manual | unresolved_selectors | src/vi/zettruyen/src/eu/kanade/tachiyomi/extension/vi/zettruyen/ZetTruyen.kt:8 |
-| src/zh/acgn | zh | 4112040754654708363 |  |  | manual | unresolved_search_request | src/zh/acgn/src/eu/kanade/tachiyomi/extension/zh/acgn/Acgn.kt:9 |
-| src/zh/bakamh | zh | 3712194609356981776 | madara |  | manual | custom_kotlin_override | src/zh/bakamh/src/eu/kanade/tachiyomi/extension/zh/bakamh/Bakamh.kt:45 |
+| src/zh/acgn | zh | 4112040754654708363 |  | zh-template | passed |  | src/zh/acgn |
+| src/zh/bakamh | zh | 3712194609356981776 | madara | multisrc | passed |  | src/zh/bakamh |
 | src/zh/baozimanhua | zh | 5724751873601868259 |  |  | blocked | blocked_antibot_pow | src/zh/baozimanhua/src/eu/kanade/tachiyomi/extension/zh/baozimanhua/Baozi.kt:61 |
 | src/zh/baozimhorg | zh | 774030471139699415 | goda | zh-template | passed |  | src/zh/baozimhorg |
-| src/zh/bh3 | zh | 5943234929466346733 |  |  | manual | unresolved_search_request | src/zh/bh3/src/eu/kanade/tachiyomi/extension/zh/bh3/BH3.kt:7 |
+| src/zh/bh3 | zh | 5943234929466346733 |  | zh-template | passed |  | src/zh/bh3 |
 | src/zh/bikamanhua | zh | 8976260719331701966 | mccms | multisrc | passed |  | src/zh/bikamanhua |
 | src/zh/bilibilimanga | zh | 3561131545129718586 |  |  | blocked | blocked_image_crypto | src/zh/bilibilimanga/src/eu/kanade/tachiyomi/extension/zh/bilibilimanga/ImageCipher.kt:18 |
 | src/zh/bilimanga | zh | 7289707411592168382 |  |  | blocked | native_bitmap_descramble | src/zh/bilimanga/src/eu/kanade/tachiyomi/extension/zh/bilimanga/BiliManga.kt:3 |
 | src/zh/bookwalkertw | zh-Hant | 4168719360034135465 |  |  | blocked | blocked_bitmap_drm | src/zh/bookwalkertw/src/eu/kanade/tachiyomi/extension/zh/bookwalkertw/BookWalkerTaiwan.kt:5 |
-| src/zh/boylove | zh | 1471112097704477289 |  |  | blocked | native_bitmap_descramble | src/zh/boylove/src/eu/kanade/tachiyomi/extension/zh/boylove/UnscramblerInterceptor.kt:3 |
+| src/zh/boylove | zh | 1471112097704477289 |  | zh-template | passed |  | src/zh/boylove |
 | src/zh/budingmanhua | zh | 9008068601279275187 |  | transpiled | passed |  | src/zh/budingmanhua |
 | src/zh/cartoon18 | zh | 28664779574072063 |  | transpiled | passed |  | src/zh/cartoon18 |
 | src/zh/cmanhua | zh | 7460126106933105633 |  | transpiled | passed |  | src/zh/cmanhua |
 | src/zh/comicabc | zh | 8110122805257580230 |  |  | blocked | blocked_dynamic_js | src/zh/comicabc/src/eu/kanade/tachiyomi/extension/zh/comicabc/Comicabc.kt:158 |
-| src/zh/creativecomic | zh-Hant | 8346821279138091413 |  |  | blocked | blocked_image_crypto | src/zh/creativecomic/src/eu/kanade/tachiyomi/extension/zh/creativecomic/Creativecomic.kt:87 |
+| src/zh/creativecomic | zh-Hant | 8346821279138091413 |  | zh-template | passed |  | src/zh/creativecomic |
 | src/zh/dm5 | zh | 293789630396851172 | dm5 | multisrc | passed |  | src/zh/dm5 |
 | src/zh/dogemanga | zh | 5682212339981773078 |  | transpiled | passed |  | src/zh/dogemanga |
 | src/zh/dongmanmanhua | zh-Hans | 4222375517460530289 |  | transpiled | passed |  | src/zh/dongmanmanhua |
@@ -2869,16 +2869,16 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | src/zh/eighteenmanhua | zh | 5706270060628375954 | goda | multisrc | passed |  | src/zh/eighteenmanhua |
 | src/zh/guazimanhua | zh | 9103931521355991619 |  | transpiled | passed |  | src/zh/guazimanhua |
 | src/zh/hanabimanga | zh | 6689953277839268159 |  |  | blocked | native_bitmap_descramble | src/zh/hanabimanga/src/eu/kanade/tachiyomi/extension/zh/hanabimanga/TileScrambleInterceptor.kt:3 |
-| src/zh/hanime1 | zh | 2853734405579058222 |  |  | manual | custom_page_logic | src/zh/hanime1/src/eu/kanade/tachiyomi/extension/zh/hanime1/Hanime1.kt:7 |
+| src/zh/hanime1 | zh | 2853734405579058222 |  | zh-template | passed |  | src/zh/hanime1 |
 | src/zh/hanman18 | zh | 5092568988625041973 | manga18 | multisrc | passed |  | src/zh/hanman18 |
 | src/zh/hcomic | zh | 984224034780344743 |  | zh-template | passed |  | src/zh/hcomic |
 | src/zh/hentaiclub | zh | 8618065660246087865 |  | transpiled | passed |  | src/zh/hentaiclub |
 | src/zh/hikarinagi | zh | 3266193817034354049 |  |  | blocked | blocked_image_crypto | src/zh/hikarinagi/src/eu/kanade/tachiyomi/extension/zh/hikarinagi/ImageInterceptor.kt:11 |
-| src/zh/huakacomic | zh | 7060339542565623367 |  |  | manual | unresolved_search_request | src/zh/huakacomic/src/eu/kanade/tachiyomi/extension/zh/huakacomic/HuakaComic.kt:8 |
+| src/zh/huakacomic | zh | 7060339542565623367 |  | zh-template | passed |  | src/zh/huakacomic |
 | src/zh/ikanmh | zh | 8826152585666516354 |  | transpiled | passed |  | src/zh/ikanmh |
-| src/zh/ikmmh | zh | 1793919771803569726 |  |  | manual | unresolved_selectors | src/zh/ikmmh/src/eu/kanade/tachiyomi/extension/zh/ikmmh/Ikmmh.kt:10 |
+| src/zh/ikmmh | zh | 1793919771803569726 |  | zh-template | passed |  | src/zh/ikmmh |
 | src/zh/iqiyi | zh-Hans | 2198877009406729694 |  | zh-template | passed |  | src/zh/iqiyi |
-| src/zh/jcomic | zh | 7044663852863780949 |  |  | manual | custom_interceptor_or_protocol | src/zh/jcomic/src/eu/kanade/tachiyomi/extension/zh/jcomic/JComic.kt:9 |
+| src/zh/jcomic | zh | 7044663852863780949 |  | zh-template | passed |  | src/zh/jcomic |
 | src/zh/jinmantiantang | zh | 6286738698187452081 |  |  | blocked | blocked_image_crypto | src/zh/jinmantiantang/src/eu/kanade/tachiyomi/extension/zh/jinmantiantang/Jinmantiantang.kt:68 |
 | src/zh/jisumanhua | zh | 5956868889603176745 | dm5 | multisrc | passed |  | src/zh/jisumanhua |
 | src/zh/jiuermanhua | zh | 1520913911854846698 | sinmh | multisrc | passed |  | src/zh/jiuermanhua |
@@ -2887,8 +2887,8 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | src/zh/kaobeimanhua | zh | 4455255049118963922 |  | zh-template | passed |  | src/zh/kaobeimanhua |
 | src/zh/komiic | zh | 792932060924485302 |  | zh-template | passed |  | src/zh/komiic |
 | src/zh/kuaikanmanhua | zh-Hans | 8099870292642776005 |  | zh-template | passed |  | src/zh/kuaikanmanhua |
-| src/zh/kutoon | zh | 8188863535950556752 |  |  | blocked | blocked_image_crypto | src/zh/kutoon/src/eu/kanade/tachiyomi/extension/zh/kutoon/ImageDecryptInterceptor.kt:6 |
-| src/zh/kutoon | zh-Hant | 3874256377332050007 |  |  | blocked | blocked_image_crypto | src/zh/kutoon/src/eu/kanade/tachiyomi/extension/zh/kutoon/ImageDecryptInterceptor.kt:6 |
+| src/zh/kutoon | zh | 8188863535950556752 |  | zh-template | passed |  | src/zh/kutoon |
+| src/zh/kutoon | zh-Hant | 3874256377332050007 |  | zh-template | passed |  | src/zh/kutoon |
 | src/zh/longjinman | zh | 1967300925218548785 |  | transpiled | passed |  | src/zh/longjinman |
 | src/zh/manben | zh | 892336160513258160 |  | zh-template | passed |  | src/zh/manben |
 | src/zh/mangabz | zh | 5234610795363016972 |  | zh-template | passed |  | src/zh/mangabz |
@@ -2899,36 +2899,36 @@ Pass means syntax, VM load, manifest, exports and digest checks. Website compati
 | src/zh/manhuaren | zh | 3616827811449702173 |  |  | manual | unsupported_crypto_flow | src/zh/manhuaren/src/eu/kanade/tachiyomi/extension/zh/manhuaren/ErrorResponseInterceptor.kt:7 |
 | src/zh/manhuashe | zh | 6230622879116184108 |  | transpiled | passed |  | src/zh/manhuashe |
 | src/zh/manhuawu | zh | 3279300917142951720 | mccms | multisrc | passed |  | src/zh/manhuawu |
-| src/zh/manwa | zh | 1795888684783606321 |  |  | blocked | blocked_image_crypto | src/zh/manwa/src/eu/kanade/tachiyomi/extension/zh/manwa/Manwa.kt:48 |
-| src/zh/manwamanhua | zh | 287323144843032723 |  |  | blocked | blocked_image_crypto | src/zh/manwamanhua/src/eu/kanade/tachiyomi/extension/zh/manwamanhua/ManwaManhua.kt:22 |
+| src/zh/manwa | zh | 1795888684783606321 |  | zh-template | passed |  | src/zh/manwa |
+| src/zh/manwamanhua | zh | 287323144843032723 |  | zh-template | passed |  | src/zh/manwamanhua |
 | src/zh/manwame | zh | 3063699099268303956 |  | zh-template | passed |  | src/zh/manwame |
 | src/zh/mh1234 | zh | 7895725080195720063 |  | zh-template | passed |  | src/zh/mh1234 |
 | src/zh/mh160 | zh | 8202483679232242177 |  | zh-template | passed |  | src/zh/mh160 |
 | src/zh/mhkami | zh | 2266629538225145461 |  | transpiled | passed |  | src/zh/mhkami |
-| src/zh/miaoqu | zh | 116946528518438525 | mccms |  | manual | custom_kotlin_override | src/zh/miaoqu/src/eu/kanade/tachiyomi/extension/zh/miaoqu/Miaoqu.kt:44 |
+| src/zh/miaoqu | zh | 116946528518438525 | mccms | zh-template | passed |  | src/zh/miaoqu |
 | src/zh/mikagogo | zh | 32954900499175308 |  | transpiled | passed |  | src/zh/mikagogo |
-| src/zh/mycomic | zh | 9119537447562549661 |  |  | manual | unresolved_search_request | src/zh/mycomic/src/eu/kanade/tachiyomi/extension/zh/mycomic/MyComic.kt:10 |
+| src/zh/mycomic | zh | 9119537447562549661 |  | zh-template | passed |  | src/zh/mycomic |
 | src/zh/nnhanman | zh | 6412117657297236190 |  | transpiled | passed |  | src/zh/nnhanman |
 | src/zh/noyacg | zh-Hant | 6492346234228542735 |  |  | manual | custom_interceptor_or_protocol | src/zh/noyacg/src/eu/kanade/tachiyomi/extension/zh/noyacg/NoyAcg.kt:12 |
 | src/zh/picacomic | zh | 5768337869316468367 |  |  | manual | custom_interceptor_or_protocol | src/zh/picacomic/src/eu/kanade/tachiyomi/extension/zh/picacomic/Picacomic.kt:14 |
 | src/zh/qimanwu | zh | 7006651283942614505 | mccms | multisrc | passed |  | src/zh/qimanwu |
-| src/zh/rehanman | zh | 3287185930964993142 |  |  | manual | custom_interceptor_or_protocol | src/zh/rehanman/src/eu/kanade/tachiyomi/extension/zh/rehanman/Rehanman.kt:8 |
+| src/zh/rehanman | zh | 3287185930964993142 |  | zh-template | passed |  | src/zh/rehanman |
 | src/zh/relamanhua | zh | 5741863568975065801 |  | zh-template | passed |  | src/zh/relamanhua |
-| src/zh/roumanwu | zh | 3647420805839021718 |  |  | blocked | blocked_image_crypto | src/zh/roumanwu/src/eu/kanade/tachiyomi/extension/zh/roumanwu/Roumanwu.kt:30 |
+| src/zh/roumanwu | zh | 3647420805839021718 |  | zh-template | passed |  | src/zh/roumanwu |
 | src/zh/rumanhua | zh | 392262758488714109 | mmlook | multisrc | passed |  | src/zh/rumanhua |
 | src/zh/rumanhuaunoriginal | zh | 6075779468319464999 |  | zh-template | passed |  | src/zh/rumanhuaunoriginal |
 | src/zh/sixmh | zh | 5183325399429659419 | mccms | multisrc | passed |  | src/zh/sixmh |
 | src/zh/tencentcomics | zh-Hans | 6353436350537369479 |  |  | blocked | blocked_dynamic_js | src/zh/tencentcomics/src/eu/kanade/tachiyomi/extension/zh/tencentcomics/TencentComics.kt:108 |
 | src/zh/terrahistoricus | zh | 4585134706567717130 |  | zh-template | passed |  | src/zh/terrahistoricus |
 | src/zh/tibiucomics | zh | 6028517731014373149 | mccms | multisrc | passed |  | src/zh/tibiucomics |
-| src/zh/tongli | zh | 5530823947742715441 |  |  | manual | custom_interceptor_or_protocol | src/zh/tongli/src/eu/kanade/tachiyomi/extension/zh/tongli/Tongli.kt:13 |
-| src/zh/toptoon | zh | 1680248666203661128 |  |  | manual | unresolved_search_request | src/zh/toptoon/src/eu/kanade/tachiyomi/extension/zh/toptoon/Toptoon.kt:8 |
-| src/zh/utifa | zh | 312206349505621113 |  |  | manual | custom_interceptor_or_protocol | src/zh/utifa/src/eu/kanade/tachiyomi/extension/zh/utifa/Utifa.kt:10 |
+| src/zh/tongli | zh | 5530823947742715441 |  | zh-template | passed |  | src/zh/tongli |
+| src/zh/toptoon | zh | 1680248666203661128 |  | zh-template | passed |  | src/zh/toptoon |
+| src/zh/utifa | zh | 312206349505621113 |  | zh-template | passed |  | src/zh/utifa |
 | src/zh/vomic | zh | 5428862423208834108 |  |  | manual | custom_interceptor_or_protocol | src/zh/vomic/src/eu/kanade/tachiyomi/extension/zh/vomic/SignInterceptor.kt:5 |
 | src/zh/wnacg | zh | 6551136894818591762 |  | zh-template | passed |  | src/zh/wnacg |
 | src/zh/woaimanhua | zh | 6607897191572493531 |  | transpiled | passed |  | src/zh/woaimanhua |
-| src/zh/xipimanhua | zh | 10879178251255350 |  |  | manual | unresolved_selectors | src/zh/xipimanhua/src/eu/kanade/tachiyomi/extension/zh/xipimanhua/XipiManhua.kt:12 |
-| src/zh/xsnvshen | zh | 3689013993965722994 |  |  | manual | unresolved_search_request | src/zh/xsnvshen/src/eu/kanade/tachiyomi/extension/zh/xsnvshen/Xsnvshen.kt:8 |
+| src/zh/xipimanhua | zh | 10879178251255350 |  | zh-template | passed |  | src/zh/xipimanhua |
+| src/zh/xsnvshen | zh | 3689013993965722994 |  | zh-template | passed |  | src/zh/xsnvshen |
 | src/zh/yiqiqimanhua | zh | 4420888243278089080 |  | transpiled | passed |  | src/zh/yiqiqimanhua |
 | src/zh/zaimanhua | zh | 524579092615598717 |  | zh-template | passed |  | src/zh/zaimanhua |
 | src/zh/zerobyw | zh | 8743284448117690086 |  | transpiled | passed |  | src/zh/zerobyw |

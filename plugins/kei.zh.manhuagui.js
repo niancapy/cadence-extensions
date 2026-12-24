@@ -57,7 +57,7 @@ function unpackPackedJs(source) {
     return word;
   });
 }
-(function install(manifest, config, keyCodec, adapter, invalidText, codecs) {
+(function install(manifest, config, keyCodec, adapter, invalidText, codecs, validateTransform) {
   'use strict';
   globalThis.manifest = manifest;
   const base = manifest.baseUrl.replace(/\/$/, '');
@@ -71,11 +71,13 @@ function unpackPackedJs(source) {
     return invalidText.test(label) ? '' : label;
   }
 
-  function headersFor(url, values = headers) {
+  function headersFor(url, values = headers, media = false) {
     const copy = { ...values };
     if (!url.startsWith(origin + '/')) {
       for (const key of Object.keys(copy)) {
-        if (/cookie|authorization|token|api-key|secret/i.test(key)) delete copy[key];
+        const allowed = media ? /^(?:referer|origin|accept|accept-language|user-agent|content-type|x-requested-with)$/i.test(key)
+          : !/cookie|authorization|token|api-key|secret/i.test(key);
+        if (!allowed) delete copy[key];
       }
     }
     return copy;
@@ -83,6 +85,7 @@ function unpackPackedJs(source) {
 
   function absolute(value) {
     if (!value) return '';
+    if (typeof value !== 'string' || /[\x00-\x1f\x7f]/.test(value)) throw Error('Invalid media URL');
     if (value.startsWith('//')) value = origin.split(':')[0] + ':' + value;
     if (value.startsWith('/')) value = origin + value;
     if (!/^[a-zA-Z][\w+.-]*:/.test(value)) value = base + '/' + value;
@@ -130,6 +133,7 @@ function unpackPackedJs(source) {
 
   function attr(node, name) {
     if (!node?.attr(name)) return '';
+    if (/[\x00-\x1f\x7f]/.test(node.attr(name))) throw Error('Invalid media URL');
     return node.absUrl(name) || node.attr(name).trim();
   }
 
@@ -165,7 +169,7 @@ function unpackPackedJs(source) {
     return config.jsonBodies?.[mode] ? JSON.stringify(body) : body;
   }
 
-  async function cards(doc, mode) {
+  async function cards(doc, mode, coverImage = image) {
     const rows = [];
     for (const node of await doc.select(config[mode + 'Selector'] || config.items)) {
       const link = node.hasAttr(config.linkAttr || 'href') ? node : await first(node, config[mode + 'Link'] || config.link || 'a[href]');
@@ -173,7 +177,7 @@ function unpackPackedJs(source) {
       const url = config.linkPrefix ? config.linkPrefix + link.attr(config.linkAttr) : attr(link, config.linkAttr || 'href');
       const label = config[mode + 'Title'] || config.listTitle;
       const title = (label && await text(node, label)) || link?.attr('title') || link?.text().trim() || cover?.attr('alt');
-      if (url && title) rows.push({ url, title, cover: image(cover, config.coverAttr) });
+      if (url && title) rows.push({ url, title, cover: await coverImage(cover, config.coverAttr) });
     }
     const next = config[mode + 'Next'] || config.next || 'a[rel=next], a.next, .pagination .next a';
     return { rows, hasNextPage: !!await doc.selectFirst(next) || rows.length === config.size };
@@ -182,7 +186,15 @@ function unpackPackedJs(source) {
   async function chapters(doc) {
     const rows = [];
     for (const node of await doc.select(config.chapters)) {
-      const link = node.hasAttr('href') ? node : await first(node, config.chapterLink || 'a[href]');
+      let link;
+      if (config.chapterLink === 'a:not(:has(img))') {
+        for (const anchor of await node.select('a[href]')) {
+          if (!await anchor.selectFirst('img')) {
+            link = anchor;
+            break;
+          }
+        }
+      } else link = node.hasAttr('href') ? node : await first(node, config.chapterLink || 'a[href]');
       const url = attr(link, config.chapterAttr || 'href');
       const title = (config.chapterName && await text(node, config.chapterName)) || link?.text() || link?.attr('title');
       if (url && title) {
@@ -213,13 +225,21 @@ function unpackPackedJs(source) {
     const author = config.author ? await text(doc, config.author) : '';
     let list;
     if (config.single) list = [{ title, url }];
-    else if (config.partSelector) {
+    else if (config.totalSelector) {
+      const form = await doc.selectFirst(config.totalSelector);
+      const count = form ? Number(form.attr('data-total')) : 1;
+      if (!Number.isInteger(count) || count < 1 || count > 10000) throw Error('Invalid part count');
+      list = Array.from({ length: count }, (_, i) => ({
+        title: 'Page ' + (count - i), url: i === count - 1 ? url : url.replace(/\/$/, '') + '/' + (count - i),
+      }));
+    } else if (config.partSelector) {
       const nodes = await doc.select(config.partSelector);
       const count = nodes.length ? Number(nodes.at(-1).text()) : 1;
       if (!Number.isInteger(count) || count < 1 || count > 10000) throw Error('Invalid part count');
       list = Array.from({ length: count }, (_, i) => ({ title: 'Part ' + (count - i), url: url.replace(/\/$/, '') + '/' + (count - i) }));
     } else {
       list = await paginated(doc, config.chapterNext, chapters);
+      if (!list.length && config.singleFallback) list.push({ title: config.singleFallback, url });
     }
     return { title, cover, desc, author, chapters: list };
   }
@@ -245,12 +265,16 @@ function unpackPackedJs(source) {
     for (const element of await doc.select(config.pages)) {
       const img = element.tag === 'img' || config.pageAttr ? element : await element.selectFirst('img');
       const url = config.pageOverride ? attr(img, config.pageAttr) : image(img, config.pageAttr);
-      if (url) urls.push(config.imageReplace ? url.replace(...config.imageReplace) : url);
+      if (url) {
+        const src = config.upgradeHttp ? url.replace(/^http:/, 'https:') : url;
+        urls.push(config.imageReplace ? src.replace(...config.imageReplace) : src);
+      }
     }
     return urls;
   }
 
   async function images(doc, chapter) {
+    if (config.locked && await doc.selectFirst(config.locked)) throw Error('Restricted chapter');
     const links = config.pageNumbers && await doc.select(config.pageNumbers);
     const urls = await paginated(doc, config.pageNext, imageList);
     if (links) {
@@ -267,6 +291,19 @@ function unpackPackedJs(source) {
   const custom = adapter({ base, origin, config, manifest, headers, html, json, request, cards, details,
     chapters, images, text, image, attr, format, form, pathOf, absolute, codecs, ...codecs });
 
+  function mediaHeaders(url, extra) {
+    const defaults = config.imageHeaders && (!config.foreignImages || !url.startsWith(origin + '/'))
+      ? config.imageHeaders : headers;
+    return headersFor(url, { ...defaults, ...extra }, true);
+  }
+
+  function coverFields(row) {
+    const cover = absolute(row.cover);
+    const fields = { cover, coverHeaders: config.foreignImages ? mediaHeaders(cover) : headersFor(cover) };
+    if (cover && row.coverTransform !== undefined) fields.coverTransform = validateTransform(row.coverTransform);
+    return fields;
+  }
+
   async function browse(mode, page, keyword = '') {
     let result;
     if (custom.list) result = await custom.list(mode, page, keyword);
@@ -282,13 +319,13 @@ function unpackPackedJs(source) {
     const filter = config.languageFilter;
     for (const row of result.rows) {
       if (filter?.suffix && row.title.endsWith(filter.suffix) === filter.exclude) continue;
-      const mediaId = await encodeKey(pathOf(row.url));
+      const path = pathOf(row.url);
+      const mediaId = await encodeKey(config.lowercase ? path.toLowerCase() : path);
       if (ids.has(mediaId)) continue;
       const title = plain(row.title);
       if (!title) throw Error('Missing title');
       ids.add(mediaId);
-      const cover = absolute(row.cover);
-      items.push({ mediaId, title, cover, remark: '', coverHeaders: headersFor(cover) });
+      items.push({ mediaId, title, remark: '', ...coverFields(row) });
     }
     return { items, hasNextPage: !!result.hasNextPage };
   }
@@ -310,19 +347,29 @@ function unpackPackedJs(source) {
       list.push({ chapter_id, title: plain(row.title), index: list.length, updated_at_ms: row.updated_at_ms });
     }
     if (!list.length || !plain(manga.title)) throw Error('Missing details or chapters');
-    const cover = absolute(manga.cover);
-    return { title: plain(manga.title), cover, coverHeaders: headersFor(cover),
+    return { title: plain(manga.title), ...coverFields(manga),
       tags: manga.tags && [...new Set(manga.tags.map(plain).filter(Boolean))],
       desc: plain(manga.desc), author: plain(manga.author), chapters: list };
   };
   globalThis.getChapterPages = async (comicId, chapterId) => {
     const comic = await decodeKey(comicId);
     const chapter = await decodeKey(chapterId);
-    const urls = custom.pages && !config.pageOverride ? await custom.pages(chapter, comic) : await images(await html(chapter), chapter);
+    let urls;
+    if (custom.pages && !config.pageOverride) urls = await custom.pages(chapter, comic);
+    else if (config.landingRedirect) {
+      let response = await request(chapter);
+      const go = response.url.match(/[?&]go=([^&]+)/)?.[1];
+      if (go) response = await request(pathOf(decodeURIComponent(go)));
+      if (/[?&]go=/.test(response.url)) throw Error('Restricted chapter');
+      urls = await images(await cadence.html.parse(response.body, response.url), chapter);
+    } else urls = await images(await html(chapter), chapter);
     if (!urls.length) throw Error('Missing pages');
-    return { pages: urls.map((url, index) => {
+    return { pages: urls.map((page, index) => {
+      const url = absolute(typeof page === 'string' ? page : page?.url);
       if (!url) throw Error('Invalid page');
-      return { index, url: absolute(url), httpHeaders: headersFor(absolute(url), config.imageHeaders || headers) };
+      const result = { index, url, httpHeaders: mediaHeaders(url, page.httpHeaders) };
+      if (page.imageTransform !== undefined) result.imageTransform = validateTransform(page.imageTransform);
+      return result;
     }) };
   };
 })(
@@ -331,7 +378,7 @@ function unpackPackedJs(source) {
   "id": "kei.zh.manhuagui",
   "name": "漫画柜",
   "mediaType": "comic",
-  "version": "1.6.2",
+  "version": "1.6.2.1.2.0",
   "lang": "zh",
   "nsfw": false,
   "contentWarning": "mixed",
@@ -347,7 +394,7 @@ function unpackPackedJs(source) {
     "pkg": "eu.kanade.tachiyomi.extension.zh.manhuagui",
     "sourceId": "7057750772596492765",
     "commit": "216ab6d473dc983c386965e5124ccc1d61b777c2",
-    "convertedBy": "keiyoushi-converter@1.1.0"
+    "convertedBy": "keiyoushi-converter@1.2.0"
   },
   "capabilities": [
     "popular",
@@ -373,7 +420,8 @@ function unpackPackedJs(source) {
   "link": "a.bcover",
   "searchSelector": "div.book-result > ul > li",
   "searchLink": "div.book-detail dl > dt > a",
-  "next": "span.current + a"
+  "next": "span.current + a",
+  "ownsHeaders": true
 },
 function keyCodec(crypto) {
   function validate(path) {
@@ -408,18 +456,8 @@ function keyCodec(crypto) {
     if (!row.title) throw Error('Invalid title');
     if (!row.url || /[\x00-\x1f\x7f#]/.test(row.url)) throw Error('Invalid logical path');
   }
-  // The renderer maps URLs to isolated page records. Attach local reader headers after URL validation.
   function readerPages(urls, headersFor) {
-    return {
-      length: urls.length,
-      map(makePage) {
-        return urls.map((url, index) => {
-          const page = makePage(url, index);
-          Object.assign(page.httpHeaders, headersFor(index));
-          return page;
-        });
-      },
-    };
+    return urls.map((url, index) => ({ url, httpHeaders: headersFor(index) }));
   }
   const site = create({ ...host, readerPages });
   return {
@@ -477,4 +515,4 @@ function keyCodec(crypto) {
     },
   };
 })),
-new RegExp("[\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]|<[^>]*>|(?:^|[^a-zA-Z0-9_])(?:(?:[sS][iI][gG]|[sS][iI][gG][nN][aA][tT][uU][rR][eE]|[tT][oO][kK][eE][nN]|[eE][xX][pP][iI][rR][eE][sS]|[xX]-[aA][mM][zZ]-(?:[sS][iI][gG][nN][aA][tT][uU][rR][eE]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[sS][eE][cC][uU][rR][iI][tT][yY]-[tT][oO][kK][eE][nN]|[eE][xX][pP][iI][rR][eE][sS])|[xX]-[gG][oO][oO][gG]-(?:[sS][iI][gG][nN][aA][tT][uU][rR][eE]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[eE][xX][pP][iI][rR][eE][sS])|[aA][cC][cC][eE][sS][sS][_-][tT][oO][kK][eE][nN]|[aA][pP][iI][_-][kK][eE][yY])\\s*=|(?:[aA][uU][tT][hH][oO][rR][iI][zZ][aA][tT][iI][oO][nN]|[cC][oO][oO][kK][iI][eE]|[rR][eE][fF][eE][rR][eE][rR]|[uU][sS][eE][rR]-[aA][gG][eE][nN][tT]|[hH][eE][aA][dD][eE][rR][sS]|[xX]-[aA][pP][iI]-[kK][eE][yY]|[xX]-[aA][uU][tT][hH]-[tT][oO][kK][eE][nN]|[xX]-[tT][oO][kK][eE][nN]|[aA][pP][iI]-[kK][eE][yY]|[xX]-[aA][cC][cC][eE][sS][sS]-[tT][oO][kK][eE][nN])\\s*[:：])|://|(?:^|[^a-zA-Z0-9_+-])(?:(?:[dD][aA][tT][aA]|[jJ][aA][vV][aA][sS][cC][rR][iI][pP][tT]|[fF][iI][lL][eE]|[bB][lL][oO][bB]|[hH][tT][tT][pP][sS]?|[wW][sS][sS]?):|(?:[wW][wW][wW]\\.|//)\\S)|//|\\\\|[wW][wW][wW]\\.|<[sS][cC][rR][iI][pP][tT]|[?&](?:[sS][iI][gG]|[tT][oO][kK][eE][nN]|[sS][iI][gG][nN][aA][tT][uU][rR][eE])=|\\.(?:[jJ][pP][eE]?[gG]|[pP][nN][gG]|[gG][iI][fF]|[wW][eE][bB][pP]|[aA][vV][iI][fF]|[bB][mM][pP]|[sS][vV][gG]|[mM][pP]4|[mM]3[uU]8|[wW][eE][bB][mM]|[hH][tT][mM][lL]?)\\b", "u"), {lzDecompressBase64, unpackPackedJs});
+new RegExp("[\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]|<[^>]*>|(?:^|[^a-zA-Z0-9_])(?:(?:[sS][iI][gG]|[sS][iI][gG][nN][aA][tT][uU][rR][eE]|[tT][oO][kK][eE][nN]|[eE][xX][pP][iI][rR][eE][sS]|[xX]-[aA][mM][zZ]-(?:[sS][iI][gG][nN][aA][tT][uU][rR][eE]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[sS][eE][cC][uU][rR][iI][tT][yY]-[tT][oO][kK][eE][nN]|[eE][xX][pP][iI][rR][eE][sS])|[xX]-[gG][oO][oO][gG]-(?:[sS][iI][gG][nN][aA][tT][uU][rR][eE]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[eE][xX][pP][iI][rR][eE][sS])|[aA][cC][cC][eE][sS][sS][_-][tT][oO][kK][eE][nN]|[aA][pP][iI][_-][kK][eE][yY])\\s*=|(?:[aA][uU][tT][hH][oO][rR][iI][zZ][aA][tT][iI][oO][nN]|[cC][oO][oO][kK][iI][eE]|[rR][eE][fF][eE][rR][eE][rR]|[uU][sS][eE][rR]-[aA][gG][eE][nN][tT]|[hH][eE][aA][dD][eE][rR][sS]|[xX]-[aA][pP][iI]-[kK][eE][yY]|[xX]-[aA][uU][tT][hH]-[tT][oO][kK][eE][nN]|[xX]-[tT][oO][kK][eE][nN]|[aA][pP][iI]-[kK][eE][yY]|[xX]-[aA][cC][cC][eE][sS][sS]-[tT][oO][kK][eE][nN])\\s*[:：])|://|(?:^|[^a-zA-Z0-9_+-])(?:(?:[dD][aA][tT][aA]|[jJ][aA][vV][aA][sS][cC][rR][iI][pP][tT]|[fF][iI][lL][eE]|[bB][lL][oO][bB]|[hH][tT][tT][pP][sS]?|[wW][sS][sS]?):|(?:[wW][wW][wW]\\.|//)\\S)|//|\\\\|[wW][wW][wW]\\.|<[sS][cC][rR][iI][pP][tT]|[?&](?:[sS][iI][gG]|[tT][oO][kK][eE][nN]|[sS][iI][gG][nN][aA][tT][uU][rR][eE])=|\\.(?:[jJ][pP][eE]?[gG]|[pP][nN][gG]|[gG][iI][fF]|[wW][eE][bB][pP]|[aA][vV][iI][fF]|[bB][mM][pP]|[sS][vV][gG]|[mM][pP]4|[mM]3[uU]8|[wW][eE][bB][mM]|[hH][tT][mM][lL]?)\\b", "u"), {lzDecompressBase64, unpackPackedJs}, undefined);
