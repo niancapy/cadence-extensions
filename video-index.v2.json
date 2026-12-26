@@ -1,0 +1,672 @@
+{
+  "schemaVersion": 2,
+  "repo": {
+    "id": "cadence-keiyoushi",
+    "name": "Cadence Keiyoushi Converted Repo",
+    "shortName": "KEI-JS",
+    "updatedAt": "2026-12-24T05:42:09.651Z",
+    "upstreamCommit": "216ab6d473dc983c386965e5124ccc1d61b777c2"
+  },
+  "plugins": [
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "烂大街",
+      "lang": "zh",
+      "baseUrl": "https://www.huyaapi.com",
+      "id": "vod.zh.site-6b9e15",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "9d866eb08facc21399e357e71aa2e36254e60b9fdaeec06787efc917ba8feabb",
+      "scriptUrl": "./plugins/vod.zh.site-6b9e15.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "采集",
+      "lang": "zh",
+      "baseUrl": "https://api.wsyzy.net",
+      "id": "vod.zh.site-dccb30",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "afdf571244f557972b86a576ca6c4c9876c18ee6f73bcab90d555cbf8dbf36a4",
+      "scriptUrl": "./plugins/vod.zh.site-dccb30.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "三六零",
+      "lang": "zh",
+      "baseUrl": "https://360zy.com",
+      "id": "vod.zh.site-82637d",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "0737fb61dd6c211f93ce7b7ea02ad6e0c100394793b3e97a80c211f32735b0df",
+      "scriptUrl": "./plugins/vod.zh.site-82637d.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "光速 资源",
+      "lang": "zh",
+      "baseUrl": "https://api.guangsuapi.com",
+      "id": "vod.zh.site-754dfd",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "6dfd13de30e9204d1df47bb64974ccec2bfee8398a347d4a6d08441a2a300e5b",
+      "scriptUrl": "./plugins/vod.zh.site-754dfd.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "非凡 资源",
+      "lang": "zh",
+      "baseUrl": "http://ffzy1.tv",
+      "id": "vod.zh.site-d45d11",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "bbf85440e1121a4f3689c39560cabc602c93b0ba5b2e28b59953c1ff47c9fe34",
+      "scriptUrl": "./plugins/vod.zh.site-d45d11.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "茅台 影视",
+      "lang": "zh",
+      "baseUrl": "https://caiji.maotaizy.cc",
+      "id": "vod.zh.site-d99890",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "c1c0e94cbed000e52b03f93e606b2cce196b25dccb7abef0a7e3d94e38db3220",
+      "scriptUrl": "./plugins/vod.zh.site-d99890.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "魔都 影视",
+      "lang": "zh",
+      "baseUrl": "https://www.mdzyapi.com",
+      "id": "vod.zh.site-6fc6b7",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "48162f5edfa41e86f2cb3f95d993d21c25a533d287adc65383ffcd7cba48dda5",
+      "scriptUrl": "./plugins/vod.zh.site-6fc6b7.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "电影 天堂",
+      "lang": "zh",
+      "baseUrl": "https://caiji.dyttzyapi.com",
+      "id": "vod.zh.site-3be700",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "6a03f0490f86e8193a1a4482ee8b335ff0ff654d3b6f8430598e549817f49196",
+      "scriptUrl": "./plugins/vod.zh.site-3be700.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "极速 资源",
+      "lang": "zh",
+      "baseUrl": "https://jszyapi.com",
+      "id": "vod.zh.site-42f4e7",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "31419f88bf806a92c0c4310834be5df956a4419c149bef931f243d372975eb02",
+      "scriptUrl": "./plugins/vod.zh.site-42f4e7.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "金鹰 资源",
+      "lang": "zh",
+      "baseUrl": "https://jyzyapi.com",
+      "id": "vod.zh.site-0c2f26",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "3764ff3dbea6cd11ad242f32930d6e00201562877b23d465378ae421c1e91e1d",
+      "scriptUrl": "./plugins/vod.zh.site-0c2f26.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "索尼资源",
+      "lang": "zh",
+      "baseUrl": "https://suoniapi.com",
+      "id": "vod.zh.site-84195a",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "b381334e53b95206bc39fc71d804d2b08b50edc36997e8677183b7ded9c52512",
+      "scriptUrl": "./plugins/vod.zh.site-84195a.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "非凡资源",
+      "lang": "zh",
+      "baseUrl": "http://cj.ffzyapi.com",
+      "id": "vod.zh.site-a4e411",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "de557ea7a1d12a0e42ff880898e310659f47b722e527e60513785050d6fa2048",
+      "scriptUrl": "./plugins/vod.zh.site-a4e411.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "柚子资源",
+      "lang": "zh",
+      "baseUrl": "https://api.yzzy-api.com",
+      "id": "vod.zh.site-c3f747",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "fc64c12b2566251996b39099d0e73a60700f886cbb5df7e900c5db9605e6e53b",
+      "scriptUrl": "./plugins/vod.zh.site-c3f747.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "分享爬虫",
+      "lang": "zh",
+      "baseUrl": "https://dy.7772888.xyz",
+      "id": "vod.zh.site-fcfd7e",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "safe",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "5de4c204614acaae552119be66192409a2a8fbd3e7ad94a37fd20a7904ba46a8",
+      "scriptUrl": "./plugins/vod.zh.site-fcfd7e.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "分享异果",
+      "lang": "zh",
+      "baseUrl": "https://iqiyizyapi.com",
+      "id": "vod.zh.site-1a966c",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "72d4178833c10067845a4e02943f3cdef303284e53188ed159b69062269511f0",
+      "scriptUrl": "./plugins/vod.zh.site-1a966c.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "樱花资源 切",
+      "lang": "zh",
+      "baseUrl": "https://m3u8.apiyhzy.com",
+      "id": "vod.zh.site-a023c0",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "38abafadc0550ccc4c5a49a09388f619c2fb4eb382a67dae720fe4545eb5d252",
+      "scriptUrl": "./plugins/vod.zh.site-a023c0.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "闪电资源 切",
+      "lang": "zh",
+      "baseUrl": "http://sdzyapi.com",
+      "id": "vod.zh.site-05044f",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "ff06674e4f67dabf5d29b87122b973d8c5391beba5750fcd880238d835094616",
+      "scriptUrl": "./plugins/vod.zh.site-05044f.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "新浪资源 切",
+      "lang": "zh",
+      "baseUrl": "http://api.xinlangapi.com",
+      "id": "vod.zh.site-78bf32",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "755e7ca43d4e55172db73d0fc1273157be0c7e9f9d3c9ed4666288ae6695a521",
+      "scriptUrl": "./plugins/vod.zh.site-78bf32.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "淘片 采集",
+      "lang": "zh",
+      "baseUrl": "https://taopianapi.com",
+      "id": "vod.zh.site-7ea163",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "safe",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "e4a9f1545c1c903f4a67709a265e077c2a2e0f4546e7c5356d38c0b83f8a3d0e",
+      "scriptUrl": "./plugins/vod.zh.site-7ea163.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "火狐采集",
+      "lang": "zh",
+      "baseUrl": "https://hhzyapi.com",
+      "id": "vod.zh.site-afc59e",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "d7294badd765e9e233a76d3ec16724d523f50842403221b77b8a6a53c07a884c",
+      "scriptUrl": "./plugins/vod.zh.site-afc59e.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "影视 非凡 直连",
+      "lang": "zh",
+      "baseUrl": "http://ffzy.tv",
+      "id": "vod.zh.site-88acca",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "ce137edd8341c34457dbfdcf275349700eafc1c810d14fe2110a2e9cd1b38d44",
+      "scriptUrl": "./plugins/vod.zh.site-88acca.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "红牛资源 切",
+      "lang": "zh",
+      "baseUrl": "https://www.hongniuzy2.com",
+      "id": "vod.zh.site-350399",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "b3fdc4c7bc00fa3e45bf03989b23443e9b3579967b96ed24866070beaaa9908e",
+      "scriptUrl": "./plugins/vod.zh.site-350399.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "非凡 采集",
+      "lang": "zh",
+      "baseUrl": "https://api.ffzyapi.com",
+      "id": "vod.zh.site-1e77e0",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "cbf48eb3d27c4773a4982c08dc750773e230065a164166e0e885c5f2057b47ce",
+      "scriptUrl": "./plugins/vod.zh.site-1e77e0.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "无尽 采集",
+      "lang": "zh",
+      "baseUrl": "https://api.wujinapi.me",
+      "id": "vod.zh.site-7db384",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "9938ff4228ecc60475029adbead610d08274ed9aea17d6b9f414de27763cab62",
+      "scriptUrl": "./plugins/vod.zh.site-7db384.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "速播 采集",
+      "lang": "zh",
+      "baseUrl": "https://subocj.com",
+      "id": "vod.zh.site-29bdfc",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "2dd3b8756feaca6877ca798969ab948e86cfdbaa6eee4497c98d7d9964767813",
+      "scriptUrl": "./plugins/vod.zh.site-29bdfc.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "优质 采集",
+      "lang": "zh",
+      "baseUrl": "https://api.yyzy-tv.vip",
+      "id": "vod.zh.site-774070",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "83fa8279e1252744b662c629216b6e09393964d082be26097d2b7fe9e903f04e",
+      "scriptUrl": "./plugins/vod.zh.site-774070.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "魔都 采集",
+      "lang": "zh",
+      "baseUrl": "https://caiji.moduapi.cc",
+      "id": "vod.zh.site-02ba17",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "c2e67ee05fadeba970318e300a754bacf5efc86235e8aa3993930993c51f27d0",
+      "scriptUrl": "./plugins/vod.zh.site-02ba17.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "最大 采集",
+      "lang": "zh",
+      "baseUrl": "https://api.zuidapi.com",
+      "id": "vod.zh.site-668cd8",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "fb1d683f9f0d01b356d58960b91b4972448c90e3578cba587e579f6f3091ca93",
+      "scriptUrl": "./plugins/vod.zh.site-668cd8.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "极速 采集",
+      "lang": "zh",
+      "baseUrl": "https://jszyapicj.com",
+      "id": "vod.zh.site-fdae97",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "a85e1dad2d82e2c2c17387c77115f5b7802c3b0176074af6369369ee26defb92",
+      "scriptUrl": "./plugins/vod.zh.site-fdae97.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "牛牛 采集",
+      "lang": "zh",
+      "baseUrl": "https://api.niuniuzy.me",
+      "id": "vod.zh.site-84b7ed",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "fa998c43189270457b2e5eb910e3c41bc2490adf9f278fe0a622e7e09d7a29d8",
+      "scriptUrl": "./plugins/vod.zh.site-84b7ed.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "鸭鸭 采集",
+      "lang": "zh",
+      "baseUrl": "https://cj.yayazy.net",
+      "id": "vod.zh.site-4c3668",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "cc71407fff4643fd844bc55a7e17629eef23578229173f11fee1f906abbfc432",
+      "scriptUrl": "./plugins/vod.zh.site-4c3668.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "优质资源",
+      "lang": "zh",
+      "baseUrl": "https://api.1080zyku.com",
+      "id": "vod.zh.site-fd6122",
+      "version": "1.0.0",
+      "nsfw": false,
+      "contentWarning": "mixed",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "14143c7ebfb5c19ff50f214de25109597fbcbf0a9e9a254fdab95dbb8aa4089c",
+      "scriptUrl": "./plugins/vod.zh.site-fd6122.js"
+    },
+    {
+      "schemaVersion": 2,
+      "mediaType": "video",
+      "name": "ckzy",
+      "lang": "zh",
+      "baseUrl": "https://ckzy.me",
+      "id": "vod.zh.ckzy",
+      "version": "1.0.0",
+      "nsfw": true,
+      "contentWarning": "nsfw",
+      "capabilities": [
+        "popular",
+        "latest",
+        "search",
+        "detail",
+        "streams"
+      ],
+      "sha256": "26309118d44f891dee05c5eca2a509ba865023d964456fad97d1c5ba69cd0c9b",
+      "scriptUrl": "./plugins/vod.zh.ckzy.js"
+    }
+  ]
+}
