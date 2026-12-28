@@ -1,458 +1,296 @@
-(function install(manifest, config, keyCodec, adapter, invalidText, codecs, validateTransform) {
-  'use strict';
-  globalThis.manifest = manifest;
-  const base = manifest.baseUrl.replace(/\/$/, '');
-  const origin = base.match(/^https?:\/\/[^/]+/)[0];
-  const { encodeKey, decodeKey } = keyCodec(cadence.crypto);
-  const headers = { Referer: base + '/', ...config.headers };
-  for (const name of config.removeHeaders || []) delete headers[name];
-
-  function plain(value) {
-    const label = (value || '').replace(/\s+/g, ' ').trim();
-    return invalidText.test(label) ? '' : label;
+globalThis.manifest = {"schemaVersion":2,"id":"kei.zh.wnacg","name":"紳士漫畫","mediaType":"comic","version":"2.1.0","lang":"zh","nsfw":true,"contentWarning":"nsfw","baseUrl":"https://www.cloudwn.shop","capabilities":["popular","search","detail","pages"],"mirrors":["https://www.wnmanga.shop","https://www.wnacg.buzz","https://www.wnacg.site","https://www.wn01.cfd","https://www.wnacg.com"],"rateLimit":{"permits":50,"periodMs":60000},"preferences":[{"key":"blocked","label":"标题屏蔽词（逗号分隔）","type":"text"}]};
+(function install() {
+  const base = () => cadence.source.baseUrl;
+  const enc = encodeURIComponent;
+  async function request(path, body, headers = {}) {
+    const url = path.startsWith('https://') ? path : base() + path;
+    const options = { headers: { Referer: base() + '/', ...headers } };
+    const result = body === undefined ? await cadence.http.get(url, options)
+      : await cadence.http.post(url, body, options);
+    if (result.status === 401) throw cadence.error('loginRequired', '请先登录');
+    if ([403, 429].includes(result.status) || /cf-chl-|id=["']code-div["']/.test(result.body))
+      throw cadence.error('challengeRequired', '请在内置浏览器中完成验证');
+    if (result.status !== 200) throw Error('HTTP ' + result.status);
+    return result.body;
   }
-
-  function headersFor(url, values = headers, media = false) {
-    const copy = { ...values };
-    if (!url.startsWith(origin + '/')) {
-      for (const key of Object.keys(copy)) {
-        const allowed = media ? /^(?:referer|origin|accept|accept-language|user-agent|content-type|x-requested-with)$/i.test(key)
-          : !/cookie|authorization|token|api-key|secret/i.test(key);
-        if (!allowed) delete copy[key];
-      }
-    }
-    return copy;
-  }
-
-  function absolute(value) {
-    if (!value) return '';
-    if (typeof value !== 'string' || /[\x00-\x1f\x7f]/.test(value)) throw Error('Invalid media URL');
-    if (value.startsWith('//')) value = origin.split(':')[0] + ':' + value;
-    if (value.startsWith('/')) value = origin + value;
-    if (!/^[a-zA-Z][\w+.-]*:/.test(value)) value = base + '/' + value;
-    if (!/^https?:\/\/[^/?#@\s\\]+(?:[/?]|$)/i.test(value) || /[\s\\]/.test(value)) throw Error('Invalid media URL');
+  const site = globalThis.manifest.id.split('.')[2];
+  const absolute = url => url.startsWith('//') ? 'https:' + url : url.startsWith('/') ? base() + url : url;
+  const doc = async path => cadence.html.parse(await request(path), absolute(path));
+  const text = async (node, selector) => (await node.selectFirst(selector))?.text().trim();
+  const key = async href => {
+    const path = href.replace(base(), '');
+    if (!/^\/(?!\/)/.test(path) || /[#\\]|\.\.|[?&](?:token|sig|signature|access_token|api_key)=/i.test(decodeURIComponent(path))) throw Error('Invalid path');
+    return 'k1:' + (await cadence.crypto.base64UrlEncode(path)).replace(/=+$/, '');
+  };
+  async function path(id) {
+    const value = await cadence.crypto.base64UrlDecode(id.slice(3));
+    if (await key(value) !== id) throw Error('Invalid key');
     return value;
   }
-
-  function pathOf(value) {
-    const url = absolute(value).split('#')[0];
-    if (!url.startsWith(origin + '/')) throw Error('Foreign logical path');
-    return url.slice(origin.length);
-  }
-
-  async function request(url, body, extra = {}) {
-    if (config.optInCookie && await cadence.storage.get('showR18Default') === true) {
-      extra = { ...extra, Cookie: config.optInCookie };
-    }
-    const options = { headers: headersFor(absolute(url), { ...headers, ...extra }) };
-    if (body !== undefined) options.headers['Content-Type'] ??= 'application/x-www-form-urlencoded';
-    for (const name of config.removeHeaders || []) delete options.headers[name];
-    const response = body === undefined
-      ? await cadence.http.get(absolute(url), options)
-      : await cadence.http.post(absolute(url), body, options);
-    if (response.status < 200 || response.status >= 300) throw Error('HTTP ' + response.status);
-    return response;
-  }
-
-  async function html(url, body, extra) {
-    const response = await request(url, body, extra);
-    return cadence.html.parse(response.body, response.url || absolute(url));
-  }
-
-  async function json(url, body, extra) {
-    return JSON.parse((await request(url, body, extra)).body);
-  }
-
-  async function first(node, selector) {
-    return selector ? node.selectFirst(selector) : node;
-  }
-
-  async function text(node, selector) {
-    const field = await first(node, selector);
-    return field?.text().trim() || field?.attr('content') || '';
-  }
-
-  function attr(node, name) {
-    if (!node?.attr(name)) return '';
-    if (/[\x00-\x1f\x7f]/.test(node.attr(name))) throw Error('Invalid media URL');
-    return node.absUrl(name) || node.attr(name).trim();
-  }
-
-  function image(node, name) {
-    for (const key of [...[name].flat(), 'data-src', 'data-original', 'data-lazy-src', 'data-cfsrc', 'src', 'content']) {
-      if (key && node?.attr(key) && !node.attr(key).startsWith('data:')) return attr(node, key);
-    }
-    return '';
-  }
-
-  function format(template, page, keyword, encode = true) {
-    return template.replace(/\{paged:([^{}]*(?:\{(?:page0?|offset1?:\d+)\}[^{}]*)*)\}/g, (_, part) => page > 1 ? part : '')
-      .replaceAll('{paged}', page > 1 ? 'page/' + page + '/' : '')
-      .replaceAll('{page}', page).replaceAll('{page0}', page - 1)
-      .replace(/\{offset(1)?(?::(\d+))?\}/g, (_, one, size) => (page - 1) * (size || config.size || 20) + (one ? 1 : 0))
-      .replace(/\{(q|trim)\}/g, (_, type) => {
-        const value = type === 'trim' ? keyword.trim() : keyword;
-        return encode ? encodeURIComponent(value) : value;
-      });
-  }
-
-  function form(mode, page, keyword) {
-    const fields = config.forms?.[mode] || config.jsonBodies?.[mode];
-    if (!fields) return;
-    const body = Object.create(null);
-    for (const [key, value] of Object.entries(fields)) {
-      if (typeof value !== 'string') body[key] = value;
-      else {
-        const field = format(value, page, keyword, false);
-        body[key] = config.numeric?.[mode]?.includes(key) ? Number(field) : field;
+  const desktop = 'https://ac.qq.com';
+  const profiles = {
+    dingmanhua: ['.manga-card, .update-item, .all-rank-winner, .all-rank-row, .rank-row', 'a', '#mangaTitle', '#mangaCover', 'a.pagination-btn[href]:contains(下一页)'],
+    wmanhua: ['.rank-winner, .rank-row[href], .rising-list a', 'a', '.comic-profile h1', '.comic-profile .profile-cover img', '.pager a[href]:contains(下一页)'],
+    bilimanga: ['.book-layout', '', '.book-title', '.book-cover', '.pagination a.next', '.chapter-li-a'],
+    comicabc: ['div.cu-grid .cu-card', 'a.cu-title, a.cu-cover', '.item_content_box .h2', '.item-cover img', 'div.pager a span.mdi-skip-next', '#chapters a, .comic_chapters a'],
+    tencentcomics: ['ul.ret-search-list.clearfix > li', 'div > a', '.works-intro-title > strong', 'div.works-cover.ui-left > a > img', '.mod-page-next', '.chapter-page-all .works-chapter-item'],
+    guoman8: ['#contList a.bcover, .book-result a.bcover', '', '.book-title h1', '.hcover img', '.pager a:contains(下一页)', '.chapter-list ul a'],
+    laimanhua: ['.itemBox', 'a.title', '.intro_l h1', '.info_cover img', '.NewPages a:contains(下一页)', '.plist li a'],
+    mycomic: ['div.grid > div.group', 'a', 'div[data-flux-card] div[data-flux-heading]', 'img.object-cover', 'nav[role=navigation] a[rel=next]'],
+    wnacg: ['.gallary_item', '.title > a', 'h2', 'div.uwthumb img', 'span.thispage + a'],
+    yiqiqimanhua: ['#main article', '.entry-title a', '', '', 'a.next.page-numbers'],
+    bookwalkertw: ['.bw_searchbox, .bwbookitem', 'a', '', '', 'a[rel=next]'],
+  };
+  const [cards, anchor, heading, poster, next, links] = profiles[site];
+  const img = node => {
+    const src = node?.attr('data-src') || node?.attr('data-original') || node?.attr('data-cc-src') || node?.attr('src');
+    return src && absolute(src.split('@!')[0]);
+  };
+  async function route(page, query) {
+    const q = enc(query);
+    switch (site) {
+      case 'dingmanhua':
+      case 'wmanhua': return query ? '/search?query=' + q + '&page=' + page : '/hot';
+      case 'bilimanga': return query ? '/search/' + q + '_' + page + '.html'
+        : '/top/' + (await cadence.prefs.get('ranking') || 'weekvisit') + '/' + page + '.html';
+      case 'comicabc': return query ? '/member/search.aspx?key=' + q + '&page=' + page : '/comic/h-' + page + '.html';
+      case 'tencentcomics': return query ? '/search/result?word=' + q + '&page=' + page : desktop + '/Comic/all/search/hot/page/' + page;
+      case 'guoman8': return (query ? '/search/q_' + q : '/list/order-hits') + '-p-' + page;
+      case 'laimanhua': return query ? '/statics/search.aspx?key=' + q + '&page=' + page
+        : 'https://m.laimanhua88.com/kanmanhua/zaixian_hit.html';
+      case 'mycomic': {
+        const lang = await cadence.prefs.get('language');
+        return (lang === 'cn' ? '/cn' : '') + '/comics?' + (query ? 'q=' + q : 'sort=-views') + '&page=' + page;
       }
+      case 'wnacg': return query ? '/search/index.php?s=create_time_DESC&q=' + q + '&p=' + page
+        : '/albums-favorite_ranking-page-' + page + '-type-week.html';
+      case 'yiqiqimanhua': return (page > 1 ? '/page/' + page + '/' : '/') + (query ? '?s=' + q : '');
+      case 'bookwalkertw': return '/search?m=2&series_display=1&order=rank&page=' + page + (query ? '&w=' + q : '');
     }
-    return config.jsonBodies?.[mode] ? JSON.stringify(body) : body;
   }
-
-  async function cards(doc, mode, coverImage = image) {
-    const rows = [];
-    for (const node of await doc.select(config[mode + 'Selector'] || config.items)) {
-      const link = node.hasAttr(config.linkAttr || 'href') ? node : await first(node, config[mode + 'Link'] || config.link || 'a[href]');
-      const cover = await first(node, config.listCover || 'img');
-      const url = config.linkPrefix ? config.linkPrefix + link.attr(config.linkAttr) : attr(link, config.linkAttr || 'href');
-      const label = config[mode + 'Title'] || config.listTitle;
-      const title = (label && await text(node, label)) || link?.attr('title') || link?.text().trim() || cover?.attr('alt');
-      if (url && title) rows.push({ url, title, cover: await coverImage(cover, config.coverAttr) });
-    }
-    const next = config[mode + 'Next'] || config.next || 'a[rel=next], a.next, .pagination .next a';
-    return { rows, hasNextPage: !!await doc.selectFirst(next) || rows.length === config.size };
-  }
-
-  async function chapters(doc) {
-    const rows = [];
-    for (const node of await doc.select(config.chapters)) {
-      let link;
-      if (config.chapterLink === 'a:not(:has(img))') {
-        for (const anchor of await node.select('a[href]')) {
-          if (!await anchor.selectFirst('img')) {
-            link = anchor;
-            break;
-          }
-        }
-      } else link = node.hasAttr('href') ? node : await first(node, config.chapterLink || 'a[href]');
-      const url = attr(link, config.chapterAttr || 'href');
-      const title = (config.chapterName && await text(node, config.chapterName)) || link?.text() || link?.attr('title');
-      if (url && title) {
-        const row = { url, title };
-        if (config.dateFormat && config.dateSelector) {
-          const dateText = await text(node, config.dateSelector);
-          const values = dateText.match(/\d+/g);
-          const fields = config.dateFormat.match(/y+|u+|M+|d+/g);
-          if (values?.length === 3 && fields?.length === 3 && !config.dateFormat.includes('MMM')) {
-            const parts = Object.fromEntries(fields.map((name, i) => [name[0], Number(values[i])]));
-            const year = parts.y || parts.u;
-            const date = new Date(Date.UTC(year, parts.M - 1, parts.d));
-            if (year >= 1000 && date.getUTCMonth() === parts.M - 1 && date.getUTCDate() === parts.d) {
-              row.updated_at_ms = date.getTime();
-            }
-          }
-        }
-        rows.push(row);
+  async function list(page, query = '') {
+    const root = await doc(await route(page, query));
+    if (site === 'bilimanga' && await root.selectFirst('form:has(img[src*=checkcode.php])'))
+      throw cadence.error('challengeRequired', '请在内置浏览器中完成验证码');
+    const blocked = site === 'wnacg' ? (await cadence.prefs.get('blocked') || '').split(/[,，\n]/).filter(Boolean) : [];
+    const searchCards = { wmanhua: 'a.book', laimanhua: '#dmList li', tencentcomics: 'ul > li.comic-item > a' };
+    const items = new Map();
+    for (const row of await root.select(query && searchCards[site] || cards)) {
+      const selector = query && site === 'laimanhua' ? 'a.pic' : anchor;
+      const a = row.attr('href') || !selector ? row : await row.selectFirst(selector);
+      const image = await row.selectFirst('img');
+      let title = a.attr('title') || image?.attr('alt') || a.text();
+      let cover = img(image);
+      let href = a.attr('href').replace('https://m.laimanhua88.com', '');
+      if (site === 'wmanhua') {
+        title = await text(row, 'h1, h3, strong');
+        cover = absolute((await row.selectFirst('[style*=background-image]')).attr('style').split("'")[1]);
       }
+      if (site === 'comicabc') title = await text(row, '.cu-title');
+      if (site === 'bookwalkertw') title = await text(row, 'h4');
+      if (site === 'tencentcomics') {
+        href = href.replace(desktop, '').replace('/Comic/comicInfo/', '/comic/index/');
+        if (query) title = await text(row, 'div > strong');
+      }
+      if (site === 'yiqiqimanhua') title = a.text();
+      if (blocked.some(word => title.includes(word))) continue;
+      const mediaId = await key(href);
+      items.set(mediaId, { mediaId, title, cover });
     }
-    return rows;
+    return { items: [...items.values()], hasNextPage: !!await root.selectFirst(next) };
   }
-
-  async function details(doc, url) {
-    const title = await text(doc, config.title || 'h1, meta[property="og:title"]');
-    const cover = image(await doc.selectFirst(config.cover || 'meta[property="og:image"], .cover img'));
-    const desc = await text(doc, config.desc || 'meta[name=description], .description');
-    const author = config.author ? await text(doc, config.author) : '';
-    let list;
-    if (config.single) list = [{ title, url }];
-    else if (config.totalSelector) {
-      const form = await doc.selectFirst(config.totalSelector);
-      const count = form ? Number(form.attr('data-total')) : 1;
-      if (!Number.isInteger(count) || count < 1 || count > 10000) throw Error('Invalid part count');
-      list = Array.from({ length: count }, (_, i) => ({
-        title: 'Page ' + (count - i), url: i === count - 1 ? url : url.replace(/\/$/, '') + '/' + (count - i),
-      }));
-    } else if (config.partSelector) {
-      const nodes = await doc.select(config.partSelector);
-      const count = nodes.length ? Number(nodes.at(-1).text()) : 1;
-      if (!Number.isInteger(count) || count < 1 || count > 10000) throw Error('Invalid part count');
-      list = Array.from({ length: count }, (_, i) => ({ title: 'Part ' + (count - i), url: url.replace(/\/$/, '') + '/' + (count - i) }));
+  globalThis.getPopular = async (page = 1) => list(page);
+  globalThis.search = async (query, page = 1) => list(page, query);
+  async function post(route) {
+    const id = /(?:\/|[?&]p=)(\d+)(?:\.html)?\/?$/.exec(route)[1];
+    return JSON.parse(await request('/?rest_route=/wp/v2/posts/' + id + '&_fields=title,date_gmt,categories,content'));
+  }
+  globalThis.getDetail = async mediaId => {
+    let route = await path(mediaId);
+    const chapters = [];
+    async function add(href, title, locked = false) {
+      chapters.push({ chapter_id: (locked ? 'locked:' : '') + await key(href), title, index: chapters.length });
+    }
+    if (site === 'yiqiqimanhua') {
+      const data = await post(route);
+      const title = await text(await cadence.html.parse(data.title.rendered, base()), 'body');
+      await add(route, title);
+      return { title, chapters, cover: img(await (await cadence.html.parse(data.content.rendered, base())).selectFirst('img[src]')) };
+    }
+    if (site === 'tencentcomics') route = desktop + route.replace('/comic/index/', '/Comic/comicInfo/');
+    const root = await doc(route);
+    if (site === 'bookwalkertw') {
+      const series = /[?&]series=(\d+)/.exec(route);
+      let product = root;
+      if (series) {
+        const serial = await text(root, 'h1.bookName');
+        if (serial) {
+          let last = 1;
+          for (let page = 1; page <= last; page++) {
+            const response = JSON.parse(await request('/serial/next/' + series[1] + '?page=' + page + '&page_type=pc'));
+            last = response.last_page;
+            for (const episode of response.data)
+              await add('/product/' + episode.product_id, (episode.is_preview ? '可试阅 · ' : '') + episode.product_name, true);
+          }
+          return { title: serial, chapters };
+        }
+        const first = await (await root.selectFirst(cards)).selectFirst('a');
+        const volume = /\/product\/(\d+)/.exec(first.attr('href'))[1];
+        product = await doc('/product/' + volume);
+      }
+      const data = JSON.parse((await product.selectFirst('#app')).attr('data-page')).props.productData;
+      if (series) {
+        for (const volume of data.product_series_list)
+          await add('/product/' + volume.id, (volume.is_preview_series_product ? '可试阅 · ' : '') + volume.name, true);
+        return { title: data.product_series_name, cover: data.product_big_image, chapters };
+      }
+      await add(route, (data.is_preview_product ? '可试阅 · ' : '') + data.product_name, true);
+      return { title: data.product_name, cover: data.product_big_image, chapters };
+    }
+    const result = { title: await text(root, heading), cover: img(await root.selectFirst(poster)), chapters };
+    if (site === 'wmanhua') {
+      const cover = await root.selectFirst('.comic-profile [style*=background-image]');
+      result.cover = absolute(cover.attr('style').split("'")[1]);
+    }
+    if (site === 'dingmanhua' || site === 'wmanhua') {
+      const data = JSON.parse(await request(route.replace(/\.html$/, ''), '', { Referer: base() + route }));
+      for (const c of data.data.chapters) await add('/chapter/' + c.contentId + '-' + c.id + '.html', c.chapterName);
+    } else if (site === 'mycomic') {
+      for (const node of await root.select('div[data-flux-card] + div div[x-data]')) {
+        const data = /\bchapters\s*:\s*(\[(?:[^\]"\\]|"(?:\\.|[^"\\])*")*\])/.exec(node.attr('x-data'));
+        if (data) for (const c of JSON.parse(data[1])) await add('/chapters/' + c.id, c.title);
+      }
+    } else if (site === 'wnacg') {
+      const aid = /photos-index-aid-(\d+)/.exec(route)[1];
+      const pager = await root.select('div.f_left.paginator a[href]');
+      const last = Math.max(1, ...pager.map(a => Number(/-page-(\d+)\.html/.exec(a.attr('href'))?.[1] || 1)));
+      const seen = new Set();
+      for (let page = 1; page <= last; page++) {
+        const current = page === 1 ? root : await doc('/photos-index-aid-' + aid + '-page-' + page + '.html');
+        for (const a of await current.select('div.sr_compact a.tagshow[data-chid]')) {
+          const id = a.attr('data-chid');
+          if (seen.has(id)) continue;
+          seen.add(id);
+          await add('/photos-index-aid-' + id + '.html', a.text());
+        }
+      }
+      if (!chapters.length) await add(route, result.title);
     } else {
-      list = await paginated(doc, config.chapterNext, chapters);
-      if (!list.length && config.singleFallback) list.push({ title: config.singleFallback, url });
-    }
-    return { title, cover, desc, author, chapters: list };
-  }
-
-  async function paginated(doc, selector, extract) {
-    const rows = await extract(doc);
-    if (!selector) return rows;
-    const seen = new Set();
-    let next = attr(await doc.selectFirst(selector), 'href');
-    while (next) {
-      const path = pathOf(next);
-      if (seen.has(path)) throw Error('Invalid pagination');
-      seen.add(path);
-      const page = await html(path);
-      rows.push(...await extract(page));
-      next = attr(await page.selectFirst(selector), 'href');
-    }
-    return rows;
-  }
-
-  async function imageList(doc) {
-    const urls = [];
-    for (const element of await doc.select(config.pages)) {
-      const img = element.tag === 'img' || config.pageAttr ? element : await element.selectFirst('img');
-      const url = config.pageOverride ? attr(img, config.pageAttr) : image(img, config.pageAttr);
-      if (url) {
-        const src = config.upgradeHttp ? url.replace(/^http:/, 'https:') : url;
-        urls.push(config.imageReplace ? src.replace(...config.imageReplace) : src);
+      if (site === 'guoman8') result.author = await text(root, '.detail-list span:has(> strong:contains(漫画作者)) a');
+      const catalog = site === 'bilimanga' ? await doc('/read/' + /detail\/(\d+)/.exec(route)[1] + '/catalog') : root;
+      for (const row of await catalog.select(links)) {
+        const a = site === 'tencentcomics' ? await row.selectFirst('a') : row;
+        let href = a.attr('href').replace(desktop, '');
+        const onclick = /cview\('(\d+)-(\d+)/.exec(row.attr('onclick'));
+        if (site === 'comicabc') href = href.replace('https://articles.onemoreplace.tw', '');
+        if (site === 'comicabc' && onclick) href = '/online/new-' + onclick[1] + '.html?ch=' + onclick[2];
+        if (site === 'bilimanga' && href.startsWith('javascript:')) continue;
+        await add(href, a.attr('title') || a.text(), site === 'tencentcomics' && !!await row.selectFirst('.ui-icon-pay'));
       }
     }
-    return urls;
-  }
-
-  async function images(doc, chapter) {
-    if (config.locked && await doc.selectFirst(config.locked)) throw Error('Restricted chapter');
-    const links = config.pageNumbers && await doc.select(config.pageNumbers);
-    const urls = await paginated(doc, config.pageNext, imageList);
-    if (links) {
-      const last = links.reduce((max, node) => Math.max(max, Number(node.text()) || 0), 1);
-      if (!Number.isInteger(last) || last > 10000) throw Error('Invalid page count');
-      for (let page = 2; page <= last; page++) {
-        const next = await html(chapter.replace(/\/$/, '') + '/' + page);
-        urls.push(...await imageList(next));
-      }
-    }
-    return urls;
-  }
-
-  const custom = adapter({ base, origin, config, manifest, headers, html, json, request, cards, details,
-    chapters, images, text, image, attr, format, form, pathOf, absolute, codecs, ...codecs });
-
-  function mediaHeaders(url, extra) {
-    const defaults = config.imageHeaders && (!config.foreignImages || !url.startsWith(origin + '/'))
-      ? config.imageHeaders : headers;
-    return headersFor(url, { ...defaults, ...extra }, true);
-  }
-
-  function coverFields(row) {
-    const cover = absolute(row.cover);
-    const fields = { cover, coverHeaders: config.foreignImages ? mediaHeaders(cover) : headersFor(cover) };
-    if (cover && row.coverTransform !== undefined) fields.coverTransform = validateTransform(row.coverTransform);
-    return fields;
-  }
-
-  async function browse(mode, page, keyword = '') {
-    let result;
-    if (custom.list) result = await custom.list(mode, page, keyword);
-    else {
-      const route = format(config[mode], page, keyword);
-      const url = route.startsWith('/') ? base + route : route;
-      const extra = config.jsonBodies?.[mode] ? { 'Content-Type': 'application/json' } : {};
-      const body = form(mode, page, keyword);
-      result = await cards(await html(url, body, extra), mode);
-    }
-    const items = [];
-    const ids = new Set();
-    const filter = config.languageFilter;
-    for (const row of result.rows) {
-      if (filter?.suffix && row.title.endsWith(filter.suffix) === filter.exclude) continue;
-      const path = pathOf(row.url);
-      const mediaId = await encodeKey(config.lowercase ? path.toLowerCase() : path);
-      if (ids.has(mediaId)) continue;
-      const title = plain(row.title);
-      if (!title) throw Error('Missing title');
-      ids.add(mediaId);
-      items.push({ mediaId, title, remark: '', ...coverFields(row) });
-    }
-    return { items, hasNextPage: !!result.hasNextPage };
-  }
-
-  if (config.popular) globalThis.getPopular = async (page = 1) => browse('popular', page);
-  if (config.latest) globalThis.getLatest = async (page = 1) => browse('latest', page);
-  globalThis.search = async (keyword, page = 1, filters = {}) => browse('search', page, keyword);
-  globalThis.getDetail = async id => {
-    const path = await decodeKey(id);
-    const manga = custom.detail ? await custom.detail(path) : await details(await html(path), path);
-    const list = [];
-    const ids = new Set();
-    for (const row of config.reverse ? [...manga.chapters].reverse() : manga.chapters) {
-      const chapterPath = pathOf(row.url);
-      const chapter_id = await encodeKey(config.chapterUrlReplace ? chapterPath.replace(...config.chapterUrlReplace) : chapterPath);
-      if (ids.has(chapter_id)) continue;
-      ids.add(chapter_id);
-      if (!plain(row.title)) throw Error('Missing chapter title');
-      list.push({ chapter_id, title: plain(row.title), index: list.length, updated_at_ms: row.updated_at_ms });
-    }
-    if (!list.length || !plain(manga.title)) throw Error('Missing details or chapters');
-    return { title: plain(manga.title), ...coverFields(manga),
-      tags: manga.tags && [...new Set(manga.tags.map(plain).filter(Boolean))],
-      desc: plain(manga.desc), author: plain(manga.author), chapters: list };
+    return result;
   };
-  globalThis.getChapterPages = async (comicId, chapterId) => {
-    const comic = await decodeKey(comicId);
-    const chapter = await decodeKey(chapterId);
-    let urls;
-    if (custom.pages && !config.pageOverride) urls = await custom.pages(chapter, comic);
-    else if (config.landingRedirect) {
-      let response = await request(chapter);
-      const go = response.url.match(/[?&]go=([^&]+)/)?.[1];
-      if (go) response = await request(pathOf(decodeURIComponent(go)));
-      if (/[?&]go=/.test(response.url)) throw Error('Restricted chapter');
-      urls = await images(await cadence.html.parse(response.body, response.url), chapter);
-    } else urls = await images(await html(chapter), chapter);
+  // Same bounded dictionary expansion as the converter, bundled for standalone QuickJS.
+  function unpackPackedJs(source) {
+    if (source.length > 2097152) throw Error('Packed input too large');
+    const signature = /function\s*\(\s*p\s*,\s*a\s*,\s*c\s*,\s*k\s*,\s*e\s*,\s*\w+\s*\)/.exec(source);
+    if (!signature) throw Error('Unknown packed format');
+    const args = /}\s*\(?\s*\(\s*('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")\s*\.split\(\s*['"]\|['"]\s*\)/.exec(source.slice(signature.index));
+    if (!args) throw Error('Invalid packed arguments');
+    const literal = value => value.slice(1, -1).replace(/\\(['"\\\/]|x[\da-f]{2}|u[\da-f]{4}|[nrt])/gi, (_, part) =>
+      part.length > 1 ? String.fromCharCode(parseInt(part.slice(1), 16)) : ({ n: '\n', r: '\r', t: '\t' })[part] || part);
+    const radix = Number(args[2]);
+    const words = literal(args[4]).split('|');
+    if (radix < 2 || radix > 62 || words.length !== Number(args[3])) throw Error('Invalid packed dictionary');
+    const digits = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    let length = 0;
+    return literal(args[1]).replace(/\b[0-9a-zA-Z]+\b/g, token => {
+      let index = 0;
+      for (const digit of token) {
+        const value = digits.indexOf(digit);
+        index = index * radix + value;
+        if (value >= radix || index >= words.length) return token;
+      }
+      const word = words[index] || token;
+      length += word.length;
+      if (length > 4194304) throw Error('Packed output too large');
+      return word;
+    });
+  }
+  async function images(route) {
+    if (site === 'yiqiqimanhua') {
+      const data = await post(route);
+      const root = await cadence.html.parse(data.content.rendered, base());
+      return (await root.select('img[src]')).map(img);
+    }
+    if (site === 'wnacg') {
+      const html = await request(route.replace('-index-', '-gallery-'));
+      return [...html.matchAll(/\/\/[^\s"'\\]+\.(?:jpeg|jpg|png|webp|gif)(?:\?[^\s"'\\]*)?/gi)].map(m => 'https:' + m[0]);
+    }
+    if (site === 'mycomic' || site === 'bilimanga') {
+      const root = await doc(route);
+      const pages = await root.select(site === 'mycomic' ? 'img[x-ref]' : '.imagecontent');
+      if (site === 'bilimanga' && pages.length > 1)
+        throw cadence.error('challengeRequired', '请在内置浏览器中确认阅读顺序');
+      return pages.map(img);
+    }
+    if (site === 'comicabc') {
+      const html = await request('https://articles.onemoreplace.tw' + route);
+      const data = /(?:var\s+)?(?:images|pages)\s*=\s*(\[[^\]]+\])/.exec(html);
+      if (!data) throw cadence.error('challengeRequired', '请使用内置浏览器阅读动态页面');
+      return JSON.parse(data[1]);
+    }
+    if (site === 'tencentcomics') {
+      const html = await request(desktop + route);
+      let raw = /var DATA\s*=\s*'([^']+)'/.exec(html)[1];
+      const nonce = /window\[[^\]]+\]\s*=\s*['"]([\da-zA-Z]+)['"]\s*;?\s*<\/script>/.exec(html);
+      if (!nonce && html.includes('window[')) throw cadence.error('challengeRequired', '请在内置浏览器中打开');
+      for (const match of [...(nonce?.[1] || '').matchAll(/(\d+)([A-Za-z]+)/g)].reverse()) {
+        const offset = Number(match[1]) & 255;
+        raw = raw.slice(0, offset) + raw.slice(offset + match[2].length);
+      }
+      const data = JSON.parse(await cadence.crypto.base64Decode(raw));
+      if (!data.chapter.canRead) throw cadence.error('lockedChapter', '付费章节');
+      return data.picture.map(row => row.url);
+    }
+    const html = await request(route);
+    if (site === 'guoman8') {
+      const data = unpackPackedJs(html);
+      return JSON.parse(/"fs"\s*:\s*(\[[^\]]+\])/.exec(data)[1]).filter(Boolean)
+        .map(file => file.startsWith('/') ? 'https://images.tingliu.cc' + file : file);
+    }
+    if (site === 'laimanhua') {
+      const data = await cadence.crypto.base64Decode(/qTcms_S_m_murl_e\s*=\s*"([^"]+)"/.exec(html)[1]);
+      const id = Number(/qTcms_S_p_id\s*=\s*"(\d+)"/.exec(html)[1]);
+      const hosts = ['5er', '789-5', '7fr', 'wt', 'wx'];
+      const host = 'https://mhpic' + (id > 542724 ? hosts[id % hosts.length] : '6') + '.tgmhfc.uk';
+      return data.split('$qingtiandy$').filter(Boolean).map(file => {
+        if (file.startsWith('http')) return file;
+        if (file.startsWith('/')) return host + file;
+        return base() + '/statics/pic/?p=' + enc(file);
+      });
+    }
+    let folder, count;
+    if (site === 'dingmanhua') {
+      count = /var num\s*=\s*\w+\("(\d+)"\)/.exec(html)[1];
+      folder = /var pasd\s*=\s*"([^"]+)"/.exec(html)[1];
+    } else {
+      count = /totalPages = parseInt\('(\d+)'\)/.exec(html)[1];
+      const [, prefix, id, name] = /imgBaseUrl = '(.+?)' \+ \('(.*?)' \|\| '(.*?)'\)/.exec(html);
+      folder = prefix.replace(/\/$/, '') + '/' + enc(id || name) + '/';
+    }
+    if (+count > 10000) throw Error('Invalid page count');
+    return Array.from({ length: +count }, (_, i) => folder + (i + 1) + '.webp');
+  }
+  globalThis.getChapterPages = async (id, chapter) => {
+    if (site === 'bookwalkertw') throw cadence.error('lockedChapter', '受商业 DRM 保护，请在内置浏览器中打开官方站点阅读');
+    if (chapter.startsWith('locked:')) throw cadence.error('lockedChapter', '付费章节');
+    if (site === 'tencentcomics' && !(await globalThis.getDetail(id)).chapters.some(row => row.chapter_id === chapter))
+      throw cadence.error('lockedChapter', '付费章节');
+    const urls = await images(await path(chapter));
     if (!urls.length) throw Error('Missing pages');
-    return { pages: urls.map((page, index) => {
-      const url = absolute(typeof page === 'string' ? page : page?.url);
-      if (!url) throw Error('Invalid page');
-      const result = { index, url, httpHeaders: mediaHeaders(url, page.httpHeaders) };
-      if (page.imageTransform !== undefined) result.imageTransform = validateTransform(page.imageTransform);
-      return result;
-    }) };
+    return { pages: urls.map((url, index) => ({ index, url: absolute(url), httpHeaders: { Referer: base() + '/' } })) };
   };
-})(
-{
-  "schemaVersion": 2,
-  "id": "kei.zh.wnacg",
-  "name": "紳士漫畫",
-  "mediaType": "comic",
-  "version": "1.6.9.1.2.0",
-  "lang": "zh",
-  "nsfw": true,
-  "contentWarning": "nsfw",
-  "baseUrl": "https://www.cloudwn.shop",
-  "mirrors": [
-    "https://www.wnmanga.shop",
-    "https://www.wnacg.buzz",
-    "https://www.wnacg.site",
-    "https://www.wn01.cfd",
-    "https://www.wnacg.com"
-  ],
-  "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/zh/wnacg/res/mipmap-xxxhdpi/ic_launcher.png",
-  "origin": {
-    "provider": "keiyoushi",
-    "pkg": "eu.kanade.tachiyomi.extension.zh.wnacg",
-    "sourceId": "6551136894818591762",
-    "commit": "216ab6d473dc983c386965e5124ccc1d61b777c2",
-    "convertedBy": "keiyoushi-converter@1.2.0"
-  },
-  "capabilities": [
-    "popular",
-    "latest",
-    "search",
-    "detail",
-    "pages"
-  ]
-},
-{
-  "popular": true,
-  "latest": true,
-  "unsafeText": [
-    "[\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]|<[^>]*>|(?:^|[^a-zA-Z0-9_])(?:(?:[sS][iI][gG]|[sS][iI][gG][nN][aA][tT][uU][rR][eE]|[tT][oO][kK][eE][nN]|[eE][xX][pP][iI][rR][eE][sS]|[xX]-[aA][mM][zZ]-(?:[sS][iI][gG][nN][aA][tT][uU][rR][eE]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[sS][eE][cC][uU][rR][iI][tT][yY]-[tT][oO][kK][eE][nN]|[eE][xX][pP][iI][rR][eE][sS])|[xX]-[gG][oO][oO][gG]-(?:[sS][iI][gG][nN][aA][tT][uU][rR][eE]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[eE][xX][pP][iI][rR][eE][sS])|[aA][cC][cC][eE][sS][sS][_-][tT][oO][kK][eE][nN]|[aA][pP][iI][_-][kK][eE][yY])\\s*=|(?:[aA][uU][tT][hH][oO][rR][iI][zZ][aA][tT][iI][oO][nN]|[cC][oO][oO][kK][iI][eE]|[rR][eE][fF][eE][rR][eE][rR]|[uU][sS][eE][rR]-[aA][gG][eE][nN][tT]|[hH][eE][aA][dD][eE][rR][sS]|[xX]-[aA][pP][iI]-[kK][eE][yY]|[xX]-[aA][uU][tT][hH]-[tT][oO][kK][eE][nN]|[xX]-[tT][oO][kK][eE][nN]|[aA][pP][iI]-[kK][eE][yY]|[xX]-[aA][cC][cC][eE][sS][sS]-[tT][oO][kK][eE][nN])\\s*[:：])",
-    "://|(?:^|[^a-zA-Z0-9_+-])(?:(?:[dD][aA][tT][aA]|[jJ][aA][vV][aA][sS][cC][rR][iI][pP][tT]|[fF][iI][lL][eE]|[bB][lL][oO][bB]|[hH][tT][tT][pP][sS]?|[wW][sS][sS]?):|(?:[wW][wW][wW]\\.|//)\\S)",
-    "//|\\\\|[wW][wW][wW]\\.|<[sS][cC][rR][iI][pP][tT]|[?&](?:[sS][iI][gG]|[tT][oO][kK][eE][nN]|[sS][iI][gG][nN][aA][tT][uU][rR][eE])=|\\.(?:[jJ][pP][eE]?[gG]|[pP][nN][gG]|[gG][iI][fF]|[wW][eE][bB][pP]|[aA][vV][iI][fF]|[bB][mM][pP]|[sS][vV][gG]|[mM][pP]4|[mM]3[uU]8|[wW][eE][bB][mM]|[hH][tT][mM][lL]?)\\b"
-  ],
-  "headers": {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
-  }
-},
-function keyCodec(crypto) {
-  function validate(path) {
-    const decoded = decodeURIComponent(path);
-    if (!/^\/(?!\/)/.test(path) || /\/\/|\\|[\x00-\x1f\x7f#]|(?:^|\/)\.\.?(?:\/|$|\?)|%(?:2e|2f|5c|0d|0a)/i.test(decoded) ||
-        /(?:[?&])(?:token|sig|signature|expires|access_token|api_key|x-amz-[\w-]+)=/i.test(decoded)) {
-      throw Error('Unsafe logical path');
-    }
-    return path;
-  }
-  async function encodeKey(path) {
-    return 'k1:' + (await crypto.base64UrlEncode(validate(path))).replace(/=+$/, '');
-  }
-  async function decodeKey(key) {
-    if (!/^k1:[\w-]+$/.test(key)) throw Error('Invalid logical key');
-    const path = validate(await crypto.base64UrlDecode(key.slice(3)));
-    if (await encodeKey(path) !== key) throw Error('Noncanonical logical key');
-    return path;
-  }
-  return { encodeKey, decodeKey };
-},
-(host => (function install(host, create) {
-  // Only individual XHR requests should carry this header.
-  delete host.headers['X-Requested-With'];
-  const invalid = host.config.unsafeText.map(pattern => new RegExp(pattern, 'u'));
-  function plain(value) {
-    const text = (value ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-    return invalid.some(re => re.test(text)) ? '' : text;
-  }
-  function clean(row) {
-    row.title = plain(row.title);
-    if (!row.title) throw Error('Invalid title');
-    if (!row.url || /[\x00-\x1f\x7f#]/.test(row.url)) throw Error('Invalid logical path');
-  }
-  function readerPages(urls, headersFor) {
-    return urls.map((url, index) => ({ url, httpHeaders: headersFor(index) }));
-  }
-  const site = create({ ...host, readerPages });
-  return {
-    async list(mode, page, keyword) {
-      const result = await site.list(mode, page, keyword);
-      result.rows.forEach(clean);
-      return result;
-    },
-    async detail(path) {
-      const manga = await site.detail(path);
-      manga.chapters.forEach(clean);
-      return { ...manga, title: plain(manga.title), desc: plain(manga.desc), author: plain(manga.author) };
-    },
-    pages: site.pages,
-  };
-})(host, function wnacg({ html, request, text }) {
-  const imageUrl = url => url && 'https://' + url.replace(/^(?:https?:)?\/+/i, '');
-  return {
-    async list(mode, page, keyword) {
-      const path = keyword.trim() ? '/search/index.php?s=create_time_DESC&q=' + encodeURIComponent(keyword) + '&p=' + page
-        : mode === 'latest' ? '/albums-index-page-' + page + '.html' : '/albums-favorite_ranking-page-' + page + '-type-week.html';
-      const doc = await html(path);
-      const rows = [];
-      for (const item of await doc.select('.gallary_item')) {
-        const link = await item.selectFirst('.title > a');
-        rows.push({ title: link.text(), url: link.attr('href'), cover: imageUrl((await item.selectFirst('img'))?.attr('src')) });
-      }
-      return { rows, hasNextPage: !!await doc.selectFirst('span.thispage + a') };
-    },
-    async detail(path) {
-      const doc = await html(path);
-      const aid = path.match(/photos-index-aid-(\d+)/)[1];
-      const title = await text(doc, 'h2');
-      const cover = imageUrl((await doc.selectFirst('div.uwthumb img'))?.attr('src'));
-      const author = await text(doc, 'div.uwuinfo p');
-      const desc = (await text(doc, 'div.uwconn p:contains(簡介：)')).replace(/^簡介：/, '');
-      const category = (await text(doc, 'div.uwconn label:contains(分類：)')).replace(/^分類：/, '');
-      const tags = [category, ...(await doc.select('div.addtags a.tagshow')).map(link => link.text())];
-      let last = 1;
-      for (const link of await doc.select('div.f_left.paginator a[href]')) {
-        const page = link.attr('href').match(/photos-index-aid-\d+-page-(\d+)\.html/);
-        if (page) last = Math.max(last, Number(page[1]));
-      }
-      const chaptersOf = async group => (await group.select('div.sr_compact a.tagshow[data-chid]')).map(link => ({
-        title: link.text(), url: '/photos-index-aid-' + link.attr('data-chid') + '.html',
-      }));
-      const chapters = await chaptersOf(doc);
-      for (let page = 2; page <= last; page++) {
-        const group = await html('/photos-index-aid-' + aid + '-page-' + page + '.html');
-        chapters.push(...await chaptersOf(group));
-      }
-      if (!chapters.length) chapters.push({ title: 'Ch. 1', url: path });
-      chapters.reverse();
-      return { title, cover, author, desc, tags, chapters };
-    },
-    async pages(path) {
-      const { body } = await request(path.replace('-index-', '-gallery-'));
-      return Array.from(body.matchAll(/\/\/[^\s"'\\]+\.(?:jpeg|jpg|png|webp|gif)(?:\?[^\s"'\\]*)?/gi), match => imageUrl(match[0]));
-    },
-  };
-})),
-new RegExp("[\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]|<[^>]*>|(?:^|[^a-zA-Z0-9_])(?:(?:[sS][iI][gG]|[sS][iI][gG][nN][aA][tT][uU][rR][eE]|[tT][oO][kK][eE][nN]|[eE][xX][pP][iI][rR][eE][sS]|[xX]-[aA][mM][zZ]-(?:[sS][iI][gG][nN][aA][tT][uU][rR][eE]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[sS][eE][cC][uU][rR][iI][tT][yY]-[tT][oO][kK][eE][nN]|[eE][xX][pP][iI][rR][eE][sS])|[xX]-[gG][oO][oO][gG]-(?:[sS][iI][gG][nN][aA][tT][uU][rR][eE]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[eE][xX][pP][iI][rR][eE][sS])|[aA][cC][cC][eE][sS][sS][_-][tT][oO][kK][eE][nN]|[aA][pP][iI][_-][kK][eE][yY])\\s*=|(?:[aA][uU][tT][hH][oO][rR][iI][zZ][aA][tT][iI][oO][nN]|[cC][oO][oO][kK][iI][eE]|[rR][eE][fF][eE][rR][eE][rR]|[uU][sS][eE][rR]-[aA][gG][eE][nN][tT]|[hH][eE][aA][dD][eE][rR][sS]|[xX]-[aA][pP][iI]-[kK][eE][yY]|[xX]-[aA][uU][tT][hH]-[tT][oO][kK][eE][nN]|[xX]-[tT][oO][kK][eE][nN]|[aA][pP][iI]-[kK][eE][yY]|[xX]-[aA][cC][cC][eE][sS][sS]-[tT][oO][kK][eE][nN])\\s*[:：])|://|(?:^|[^a-zA-Z0-9_+-])(?:(?:[dD][aA][tT][aA]|[jJ][aA][vV][aA][sS][cC][rR][iI][pP][tT]|[fF][iI][lL][eE]|[bB][lL][oO][bB]|[hH][tT][tT][pP][sS]?|[wW][sS][sS]?):|(?:[wW][wW][wW]\\.|//)\\S)|//|\\\\|[wW][wW][wW]\\.|<[sS][cC][rR][iI][pP][tT]|[?&](?:[sS][iI][gG]|[tT][oO][kK][eE][nN]|[sS][iI][gG][nN][aA][tT][uU][rR][eE])=|\\.(?:[jJ][pP][eE]?[gG]|[pP][nN][gG]|[gG][iI][fF]|[wW][eE][bB][pP]|[aA][vV][iI][fF]|[bB][mM][pP]|[sS][vV][gG]|[mM][pP]4|[mM]3[uU]8|[wW][eE][bB][mM]|[hH][tT][mM][lL]?)\\b", "u"), {}, undefined);
+})();
+
+;globalThis.manifest.verified = undefined;

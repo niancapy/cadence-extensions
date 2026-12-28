@@ -1,11 +1,63 @@
+globalThis.manifest = {"schemaVersion":2,"mediaType":"comic","lang":"zh","nsfw":false,"contentWarning":"mixed","version":"1.7.0","iconUrl":"https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/zh/jisumanhua/res/mipmap-xxxhdpi/ic_launcher.png","id":"kei.zh.jisumanhua","name":"极速漫画","baseUrl":"https://www.1kkk.com","preferences":[{"key":"showR18Default","label":"显示成人内容","type":"switch","defaultValue":false},{"key":"sortChapter","label":"按章节编号倒序","type":"switch","defaultValue":false}],"capabilities":["popular","latest","search","detail","pages","lazyPages"]};
+(function install() {
+function unpackPackedJs(source) {
+  if (source.length > 2097152) throw Error('Packed input too large');
+  const signature = /function\s*\(\s*p\s*,\s*a\s*,\s*c\s*,\s*k\s*,\s*e\s*,\s*\w+\s*\)/.exec(source);
+  if (!signature) throw Error('Unknown packed format');
+  const args = /}\s*\(?\s*\(\s*('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*")\s*\.split\(\s*['"]\|['"]\s*\)/.exec(source.slice(signature.index));
+  if (!args) throw Error('Invalid packed arguments');
+  const literal = value => value.slice(1, -1).replace(/\\(['"\\\/]|x[\da-f]{2}|u[\da-f]{4}|[nrt])/gi, (_, part) =>
+    part.length > 1 ? String.fromCharCode(parseInt(part.slice(1), 16)) : ({ n: '\n', r: '\r', t: '\t' })[part] || part);
+  const radix = Number(args[2]);
+  const words = literal(args[4]).split('|');
+  if (radix < 2 || radix > 62 || words.length !== Number(args[3])) throw Error('Invalid packed dictionary');
+  const digits = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  let length = 0;
+  return literal(args[1]).replace(/\b[0-9a-zA-Z]+\b/g, token => {
+    let index = 0;
+    for (const digit of token) {
+      const value = digits.indexOf(digit);
+      index = index * radix + value;
+      if (value >= radix || index >= words.length) return token;
+    }
+    const word = words[index] || token;
+    length += word.length;
+    if (length > 4194304) throw Error('Packed output too large');
+    return word;
+  });
+}
 (function install(manifest, config, keyCodec, adapter, invalidText, codecs, validateTransform) {
   'use strict';
   globalThis.manifest = manifest;
-  const base = manifest.baseUrl.replace(/\/$/, '');
-  const origin = base.match(/^https?:\/\/[^/]+/)[0];
   const { encodeKey, decodeKey } = keyCodec(cadence.crypto);
-  const headers = { Referer: base + '/', ...config.headers };
-  for (const name of config.removeHeaders || []) delete headers[name];
+  const defaults = config;
+  let base, origin, headers, custom, current;
+
+  // The host selects the mirror after validating the script manifest.
+  function selectMirror() {
+    const selected = (cadence.source?.baseUrl || manifest.baseUrl).replace(/\/$/, '');
+    if (base === selected) return;
+    base = selected;
+    origin = base.match(/^https?:\/\/[^/]+/)[0];
+    current = undefined;
+    config = { ...defaults };
+    for (const key of ['headers', 'imageHeaders']) {
+      if (defaults[key]) config[key] = { ...defaults[key] };
+    }
+    if (base !== manifest.baseUrl) {
+      for (const values of [config, config.headers, config.imageHeaders]) {
+        for (const [key, value] of Object.entries(values ?? {})) {
+          if (typeof value === 'string' && (value === manifest.baseUrl || value.startsWith(manifest.baseUrl + '/'))) {
+            values[key] = base + value.slice(manifest.baseUrl.length);
+          }
+        }
+      }
+    }
+    headers = { Referer: base + '/', ...config.headers };
+    for (const name of config.removeHeaders || []) delete headers[name];
+    custom = adapter({ base, origin, config, manifest, headers, html, json, request, cards, details,
+      chapters, images, text, image, attr, format, form, pathOf, absolute, failure, codecs, ...codecs });
+  }
 
   function plain(value) {
     const label = (value || '').replace(/\s+/g, ' ').trim();
@@ -40,8 +92,12 @@
     return url.slice(origin.length);
   }
 
+  function failure(code, message) {
+    return cadence.error ? cadence.error(code, message) : Error(message);
+  }
+
   async function request(url, body, extra = {}) {
-    if (config.optInCookie && await cadence.storage.get('showR18Default') === true) {
+    if (config.optInCookie && await (cadence.prefs ?? cadence.storage).get('showR18Default') === true) {
       extra = { ...extra, Cookie: config.optInCookie };
     }
     const options = { headers: headersFor(absolute(url), { ...headers, ...extra }) };
@@ -50,6 +106,10 @@
     const response = body === undefined
       ? await cadence.http.get(absolute(url), options)
       : await cadence.http.post(absolute(url), body, options);
+    if (response.status === 401) throw failure('loginRequired', 'HTTP 401');
+    if ([403, 503].includes(response.status) && /cf-turnstile|cf-chl-|Just a moment/i.test(response.body)) {
+      throw failure('challengeRequired', 'Site challenge');
+    }
     if (response.status < 200 || response.status >= 300) throw Error('HTTP ' + response.status);
     return response;
   }
@@ -115,7 +175,9 @@
     for (const node of await doc.select(config[mode + 'Selector'] || config.items)) {
       const link = node.hasAttr(config.linkAttr || 'href') ? node : await first(node, config[mode + 'Link'] || config.link || 'a[href]');
       const cover = await first(node, config.listCover || 'img');
-      const url = config.linkPrefix ? config.linkPrefix + link.attr(config.linkAttr) : attr(link, config.linkAttr || 'href');
+      const raw = link?.attr(config.linkAttr || 'href');
+      if (!raw || /[\x00-\x1f\x7f]/.test(raw)) continue;
+      const url = config.linkPrefix ? config.linkPrefix + raw : attr(link, config.linkAttr || 'href');
       const label = config[mode + 'Title'] || config.listTitle;
       const title = (label && await text(node, label)) || link?.attr('title') || link?.text().trim() || cover?.attr('alt');
       if (url && title) rows.push({ url, title, cover: await coverImage(cover, config.coverAttr) });
@@ -215,7 +277,7 @@
   }
 
   async function images(doc, chapter) {
-    if (config.locked && await doc.selectFirst(config.locked)) throw Error('Restricted chapter');
+    if (config.locked && await doc.selectFirst(config.locked)) throw failure('lockedChapter', 'Restricted chapter');
     const links = config.pageNumbers && await doc.select(config.pageNumbers);
     const urls = await paginated(doc, config.pageNext, imageList);
     if (links) {
@@ -228,9 +290,6 @@
     }
     return urls;
   }
-
-  const custom = adapter({ base, origin, config, manifest, headers, html, json, request, cards, details,
-    chapters, images, text, image, attr, format, form, pathOf, absolute, codecs, ...codecs });
 
   function mediaHeaders(url, extra) {
     const defaults = config.imageHeaders && (!config.foreignImages || !url.startsWith(origin + '/'))
@@ -245,9 +304,10 @@
     return fields;
   }
 
-  async function browse(mode, page, keyword = '') {
+  async function browse(mode, page, keyword = '', filters = {}) {
+    selectMirror();
     let result;
-    if (custom.list) result = await custom.list(mode, page, keyword);
+    if (custom.list) result = await custom.list(mode, page, keyword, filters);
     else {
       const route = format(config[mode], page, keyword);
       const url = route.startsWith('/') ? base + route : route;
@@ -257,24 +317,35 @@
     }
     const items = [];
     const ids = new Set();
+    let invalidCard;
     const filter = config.languageFilter;
     for (const row of result.rows) {
-      if (filter?.suffix && row.title.endsWith(filter.suffix) === filter.exclude) continue;
-      const path = pathOf(row.url);
-      const mediaId = await encodeKey(config.lowercase ? path.toLowerCase() : path);
-      if (ids.has(mediaId)) continue;
-      const title = plain(row.title);
-      if (!title) throw Error('Missing title');
-      ids.add(mediaId);
-      items.push({ mediaId, title, remark: '', ...coverFields(row) });
+      const title = typeof row.title === 'string' && plain(row.title);
+      if (!title || !row.url) {
+        invalidCard ??= Error(!title ? 'Missing title' : 'Invalid media URL');
+        continue;
+      }
+      if (filter?.suffix && title.endsWith(filter.suffix) === filter.exclude) continue;
+      try {
+        const path = pathOf(row.url);
+        const mediaId = await encodeKey(config.lowercase ? path.toLowerCase() : path);
+        if (ids.has(mediaId)) continue;
+        items.push({ mediaId, title, remark: '', ...coverFields(row) });
+        ids.add(mediaId);
+      } catch (error) {
+        if (!(error instanceof URIError) && !['Invalid media URL', 'Foreign logical path', 'Unsafe logical path'].includes(error.message)) throw error;
+        invalidCard ??= error;
+      }
     }
+    if (!items.length && invalidCard) throw invalidCard;
     return { items, hasNextPage: !!result.hasNextPage };
   }
 
-  if (config.popular) globalThis.getPopular = async (page = 1) => browse('popular', page);
-  if (config.latest) globalThis.getLatest = async (page = 1) => browse('latest', page);
-  globalThis.search = async (keyword, page = 1, filters = {}) => browse('search', page, keyword);
+  if (config.popular) globalThis.getPopular = async (page = 1, filters = {}) => browse('popular', page, '', filters);
+  if (config.latest) globalThis.getLatest = async (page = 1, filters = {}) => browse('latest', page, '', filters);
+  globalThis.search = async (keyword, page = 1, filters = {}) => browse('search', page, keyword, filters);
   globalThis.getDetail = async id => {
+    selectMirror();
     const path = await decodeKey(id);
     const manga = custom.detail ? await custom.detail(path) : await details(await html(path), path);
     const list = [];
@@ -292,7 +363,7 @@
       tags: manga.tags && [...new Set(manga.tags.map(plain).filter(Boolean))],
       desc: plain(manga.desc), author: plain(manga.author), chapters: list };
   };
-  globalThis.getChapterPages = async (comicId, chapterId) => {
+  async function loadPages(comicId, chapterId) {
     const comic = await decodeKey(comicId);
     const chapter = await decodeKey(chapterId);
     let urls;
@@ -301,58 +372,90 @@
       let response = await request(chapter);
       const go = response.url.match(/[?&]go=([^&]+)/)?.[1];
       if (go) response = await request(pathOf(decodeURIComponent(go)));
-      if (/[?&]go=/.test(response.url)) throw Error('Restricted chapter');
+      if (/[?&]go=/.test(response.url)) throw failure('lockedChapter', 'Restricted chapter');
       urls = await images(await cadence.html.parse(response.body, response.url), chapter);
     } else urls = await images(await html(chapter), chapter);
     if (!urls.length) throw Error('Missing pages');
-    return { pages: urls.map((page, index) => {
-      const url = absolute(typeof page === 'string' ? page : page?.url);
-      if (!url) throw Error('Invalid page');
-      const result = { index, url, httpHeaders: mediaHeaders(url, page.httpHeaders) };
-      if (page.imageTransform !== undefined) result.imageTransform = validateTransform(page.imageTransform);
-      return result;
-    }) };
+    return urls;
+  }
+
+  function resolved(page) {
+    const url = absolute(typeof page === 'string' ? page : page?.url);
+    if (!url) throw Error('Invalid page');
+    const result = { url, httpHeaders: mediaHeaders(url, page.httpHeaders) };
+    if (page.imageTransform !== undefined) result.imageTransform = validateTransform(page.imageTransform);
+    return result;
+  }
+
+  globalThis.getChapterPages = async (comicId, chapterId) => {
+    selectMirror();
+    const pages = await loadPages(comicId, chapterId);
+    if (config.lazyPages) current = { comicId, chapterId, pages };
+    return { pages: pages.map((page, index) => config.lazyPages
+      ? { index, lazy: true, pageToken: String(index + 1) }
+      : { index, ...resolved(page) }) };
+  };
+  if (config.lazyPages) globalThis.resolvePageUrl = async (comicId, chapterId, token) => {
+    selectMirror();
+    if (!/^[1-9]\d{0,4}$/.test(token)) throw Error('Invalid page token');
+    const pages = current?.comicId === comicId && current.chapterId === chapterId
+      ? current.pages : await loadPages(comicId, chapterId);
+    const page = pages[Number(token) - 1];
+    if (!page) throw Error('Invalid page token');
+    return resolved(custom.resolve ? await custom.resolve(page) : page);
   };
 })(
 {
   "schemaVersion": 2,
-  "id": "kei.zh.jisumanhua",
-  "name": "极速漫画",
   "mediaType": "comic",
-  "version": "1.6.2.1.2.0",
   "lang": "zh",
   "nsfw": false,
   "contentWarning": "mixed",
-  "baseUrl": "https://www.1kkk.com",
+  "version": "1.7.0",
   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/zh/jisumanhua/res/mipmap-xxxhdpi/ic_launcher.png",
-  "origin": {
-    "provider": "keiyoushi",
-    "pkg": "eu.kanade.tachiyomi.extension.zh.jisumanhua",
-    "sourceId": "5956868889603176745",
-    "theme": "dm5",
-    "commit": "216ab6d473dc983c386965e5124ccc1d61b777c2",
-    "convertedBy": "keiyoushi-converter@1.2.0"
-  },
+  "id": "kei.zh.jisumanhua",
+  "name": "极速漫画",
+  "baseUrl": "https://www.1kkk.com",
+  "preferences": [
+    {
+      "key": "showR18Default",
+      "label": "显示成人内容",
+      "type": "switch",
+      "defaultValue": false
+    },
+    {
+      "key": "sortChapter",
+      "label": "按章节编号倒序",
+      "type": "switch",
+      "defaultValue": false
+    }
+  ],
   "capabilities": [
     "popular",
     "latest",
     "search",
     "detail",
-    "pages"
+    "pages",
+    "lazyPages"
   ]
 },
 {
   "popular": "/manhua-list-p{page}/",
   "latest": "/manhua-list-s2-p{page}/",
+  "headers": {
+    "Accept-Language": "zh-TW",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:143.0) Gecko/20100101 Firefox/143.0"
+  },
   "search": "/search?title={q}&language=1&page={page}",
   "items": "ul.mh-list > li > div.mh-item",
   "searchSelector": "ul.mh-list > li, div.banner_detail_form",
   "link": ".title > a",
-  "title": "div.banner_detail_form p.title",
-  "chapters": "#chapterlistload li > a",
+  "next": ".page-pagination a:contains(>)",
   "pages": "div#barChapter > img.load-src",
   "pageAttr": "data-src",
-  "headers": {}
+  "locked": "div.view-pay-form",
+  "lazyPages": true,
+  "optInCookie": "isAdult=1"
 },
 function keyCodec(crypto) {
   function validate(path) {
@@ -374,7 +477,81 @@ function keyCodec(crypto) {
   }
   return { encodeKey, decodeKey };
 },
-function standard() {
-  return {};
-},
-new RegExp("[\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]|<[^>]*>|(?:^|[^a-zA-Z0-9_])(?:(?:[sS][iI][gG]|[sS][iI][gG][nN][aA][tT][uU][rR][eE]|[tT][oO][kK][eE][nN]|[eE][xX][pP][iI][rR][eE][sS]|[xX]-[aA][mM][zZ]-(?:[sS][iI][gG][nN][aA][tT][uU][rR][eE]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[sS][eE][cC][uU][rR][iI][tT][yY]-[tT][oO][kK][eE][nN]|[eE][xX][pP][iI][rR][eE][sS])|[xX]-[gG][oO][oO][gG]-(?:[sS][iI][gG][nN][aA][tT][uU][rR][eE]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[eE][xX][pP][iI][rR][eE][sS])|[aA][cC][cC][eE][sS][sS][_-][tT][oO][kK][eE][nN]|[aA][pP][iI][_-][kK][eE][yY])\\s*=|(?:[aA][uU][tT][hH][oO][rR][iI][zZ][aA][tT][iI][oO][nN]|[cC][oO][oO][kK][iI][eE]|[rR][eE][fF][eE][rR][eE][rR]|[uU][sS][eE][rR]-[aA][gG][eE][nN][tT]|[hH][eE][aA][dD][eE][rR][sS]|[xX]-[aA][pP][iI]-[kK][eE][yY]|[xX]-[aA][uU][tT][hH]-[tT][oO][kK][eE][nN]|[xX]-[tT][oO][kK][eE][nN]|[aA][pP][iI]-[kK][eE][yY]|[xX]-[aA][cC][cC][eE][sS][sS]-[tT][oO][kK][eE][nN])\\s*[:：])|://|(?:^|[^a-zA-Z0-9_+-])(?:(?:[dD][aA][tT][aA]|[jJ][aA][vV][aA][sS][cC][rR][iI][pP][tT]|[fF][iI][lL][eE]|[bB][lL][oO][bB]|[hH][tT][tT][pP][sS]?|[wW][sS][sS]?):|(?:[wW][wW][wW]\\.|//)\\S)|//|\\\\|[wW][wW][wW]\\.|<[sS][cC][rR][iI][pP][tT]|[?&](?:[sS][iI][gG]|[tT][oO][kK][eE][nN]|[sS][iI][gG][nN][aA][tT][uU][rR][eE])=|\\.(?:[jJ][pP][eE]?[gG]|[pP][nN][gG]|[gG][iI][fF]|[wW][eE][bB][pP]|[aA][vV][iI][fF]|[bB][mM][pP]|[sS][vV][gG]|[mM][pP]4|[mM]3[uU]8|[wW][eE][bB][mM]|[hH][tT][mM][lL]?)\\b", "u"), {}, undefined);
+host => {
+      const readerPages = (urls, headers) => urls.map((url, i) => ({ url, httpHeaders: headers(i) }));
+      const create = function dm5({ html, images, request, absolute, failure, unpackPackedJs }) {
+  return {
+    async pages(path) {
+      const doc = await html(path);
+      const referer = absolute(path);
+      const direct = await images(doc, path);
+      if (direct.length) return direct.map(url => ({ url, httpHeaders: { Referer: referer } }));
+      if (await doc.selectFirst('div.view-pay-form')) throw failure('lockedChapter', 'Restricted chapter');
+      const script = (await doc.select('script')).map(node => node.data()).find(data => data.includes('DM5_MID'));
+      const field = name => {
+        const value = script?.match(new RegExp('DM5_' + name + '\\s*=\\s*"?([^";]+)"?;'))?.[1];
+        if (!value) throw Error('Missing reader data');
+        return encodeURIComponent(value);
+      };
+      const count = Number(field('IMAGE_COUNT'));
+      if (!Number.isInteger(count) || count < 1 || count > 10000) throw Error('Invalid page count');
+      const cid = field('CID');
+      const query = '?cid=' + cid + '&key=&language=1&gtk=6&_cid=' + cid + '&_mid=' + field('MID') +
+        '&_dt=' + field('VIEWSIGN_DT') + '&_sign=' + field('VIEWSIGN');
+      const endpoint = path.replace(/\/$/, '') + '/chapterfun.ashx' + query;
+      return Array.from({ length: count }, (_, i) => ({ endpoint: endpoint + '&page=' + (i + 1), referer }));
+    },
+    async resolve(page) {
+      if (page.url) return page;
+      const httpHeaders = { Referer: page.referer };
+      const script = unpackPackedJs((await request(page.endpoint, undefined, httpHeaders)).body);
+      const prefix = script.match(/var pix="([^"]+)"/)?.[1];
+      const file = script.match(/var pvalue=\["([^"]+)"/)?.[1];
+      const query = script.match(/pix\+pvalue\[i\]\+"([^"]*)"/)?.[1];
+      if (!prefix || !file || query === undefined) throw Error('Invalid reader response');
+      return { url: prefix + file + query, httpHeaders };
+    },
+  };
+};
+      const options = { ...host, readerPages };
+      return (function customize(host, create) {
+    const { html, text, image, failure } = host;
+    return {
+      ...create(host),
+      async detail(path) {
+        let doc = await html(path);
+        if (!await doc.selectFirst('div.banner_detail_form')) {
+          const back = await doc.selectFirst('a.back');
+          if (back) doc = await html(host.pathOf(back.attr('href')));
+        }
+        const warning = await text(doc, '.warning-bar');
+        if (warning) throw failure('challengeRequired', warning);
+        const groups = await doc.select('div#chapterlistload > ul');
+        if (!groups.length) throw failure('challengeRequired', '请在站点确认访问');
+        const labels = await doc.select('.detail-list-title > a.block');
+        const chapters = [];
+        for (const [i, group] of groups.entries()) {
+          const label = labels[i]?.text().split('（')[0];
+          for (const link of await group.select('li > a')) {
+            const title = await text(link, 'p.title') || link.text();
+            const locked = await link.selectFirst('.detail-lock, .view-lock');
+            chapters.push({ url: link.attr('href'), title: [locked && '🔒', label, title].filter(Boolean).join(' ') });
+          }
+        }
+        if (await cadence.prefs.get('sortChapter')) {
+          const id = row => Number(row.url.match(/(\d+)\/?$/)?.[1] || 0);
+          chapters.sort((a, b) => id(b) - id(a));
+        }
+        const banner = await doc.selectFirst('div.banner_detail_form');
+        return { title: (await banner.selectFirst('p.title')).ownText(), chapters,
+          cover: image(await banner.selectFirst('img')), author: await text(banner, 'p.subtitle > a'),
+          desc: await text(banner, 'p.content') };
+      },
+    };
+  })(options, create);
+    },
+new RegExp("[\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]|<[^>]*>|(?:^|[^a-zA-Z0-9_])(?:(?:[sS][iI][gG]|[sS][iI][gG][nN][aA][tT][uU][rR][eE]|[tT][oO][kK][eE][nN]|[eE][xX][pP][iI][rR][eE][sS]|[xX]-[aA][mM][zZ]-(?:[sS][iI][gG][nN][aA][tT][uU][rR][eE]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[sS][eE][cC][uU][rR][iI][tT][yY]-[tT][oO][kK][eE][nN]|[eE][xX][pP][iI][rR][eE][sS])|[xX]-[gG][oO][oO][gG]-(?:[sS][iI][gG][nN][aA][tT][uU][rR][eE]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[eE][xX][pP][iI][rR][eE][sS])|[aA][cC][cC][eE][sS][sS][_-][tT][oO][kK][eE][nN]|[aA][pP][iI][_-][kK][eE][yY])\\s*=|(?:[aA][uU][tT][hH][oO][rR][iI][zZ][aA][tT][iI][oO][nN]|[cC][oO][oO][kK][iI][eE]|[rR][eE][fF][eE][rR][eE][rR]|[uU][sS][eE][rR]-[aA][gG][eE][nN][tT]|[hH][eE][aA][dD][eE][rR][sS]|[xX]-[aA][pP][iI]-[kK][eE][yY]|[xX]-[aA][uU][tT][hH]-[tT][oO][kK][eE][nN]|[xX]-[tT][oO][kK][eE][nN]|[aA][pP][iI]-[kK][eE][yY]|[xX]-[aA][cC][cC][eE][sS][sS]-[tT][oO][kK][eE][nN])\\s*[:：])|://|(?:^|[^a-zA-Z0-9_+-])(?:(?:[dD][aA][tT][aA]|[jJ][aA][vV][aA][sS][cC][rR][iI][pP][tT]|[fF][iI][lL][eE]|[bB][lL][oO][bB]|[hH][tT][tT][pP][sS]?|[wW][sS][sS]?):|(?:[wW][wW][wW]\\.|//)\\S)|//|\\\\|[wW][wW][wW]\\.|<[sS][cC][rR][iI][pP][tT]|[?&](?:[sS][iI][gG]|[tT][oO][kK][eE][nN]|[sS][iI][gG][nN][aA][tT][uU][rR][eE])=|\\.(?:[jJ][pP][eE]?[gG]|[pP][nN][gG]|[gG][iI][fF]|[wW][eE][bB][pP]|[aA][vV][iI][fF]|[bB][mM][pP]|[sS][vV][gG]|[mM][pP]4|[mM]3[uU]8|[wW][eE][bB][mM]|[hH][tT][mM][lL]?)\\b", "u"), {unpackPackedJs}, undefined);
+
+})();
+
+;globalThis.manifest.verified = {"at":"2026-12-28T02:34:49.807Z","stage":"catalog","region":"CN"};

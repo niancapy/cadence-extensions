@@ -1,11 +1,37 @@
+globalThis.manifest = {"schemaVersion":2,"mediaType":"comic","lang":"zh","nsfw":false,"contentWarning":"safe","version":"1.7.0","iconUrl":"https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/zh/guazimanhua/res/mipmap-xxxhdpi/ic_launcher.png","id":"kei.zh.guazimanhua","name":"瓜子漫画","baseUrl":"https://www.guazimanhua.com","capabilities":["popular","latest","search","detail","pages"]};
+(function install() {
 (function install(manifest, config, keyCodec, adapter, invalidText, codecs, validateTransform) {
   'use strict';
   globalThis.manifest = manifest;
-  const base = manifest.baseUrl.replace(/\/$/, '');
-  const origin = base.match(/^https?:\/\/[^/]+/)[0];
   const { encodeKey, decodeKey } = keyCodec(cadence.crypto);
-  const headers = { Referer: base + '/', ...config.headers };
-  for (const name of config.removeHeaders || []) delete headers[name];
+  const defaults = config;
+  let base, origin, headers, custom, current;
+
+  // The host selects the mirror after validating the script manifest.
+  function selectMirror() {
+    const selected = (cadence.source?.baseUrl || manifest.baseUrl).replace(/\/$/, '');
+    if (base === selected) return;
+    base = selected;
+    origin = base.match(/^https?:\/\/[^/]+/)[0];
+    current = undefined;
+    config = { ...defaults };
+    for (const key of ['headers', 'imageHeaders']) {
+      if (defaults[key]) config[key] = { ...defaults[key] };
+    }
+    if (base !== manifest.baseUrl) {
+      for (const values of [config, config.headers, config.imageHeaders]) {
+        for (const [key, value] of Object.entries(values ?? {})) {
+          if (typeof value === 'string' && (value === manifest.baseUrl || value.startsWith(manifest.baseUrl + '/'))) {
+            values[key] = base + value.slice(manifest.baseUrl.length);
+          }
+        }
+      }
+    }
+    headers = { Referer: base + '/', ...config.headers };
+    for (const name of config.removeHeaders || []) delete headers[name];
+    custom = adapter({ base, origin, config, manifest, headers, html, json, request, cards, details,
+      chapters, images, text, image, attr, format, form, pathOf, absolute, failure, codecs, ...codecs });
+  }
 
   function plain(value) {
     const label = (value || '').replace(/\s+/g, ' ').trim();
@@ -40,8 +66,12 @@
     return url.slice(origin.length);
   }
 
+  function failure(code, message) {
+    return cadence.error ? cadence.error(code, message) : Error(message);
+  }
+
   async function request(url, body, extra = {}) {
-    if (config.optInCookie && await cadence.storage.get('showR18Default') === true) {
+    if (config.optInCookie && await (cadence.prefs ?? cadence.storage).get('showR18Default') === true) {
       extra = { ...extra, Cookie: config.optInCookie };
     }
     const options = { headers: headersFor(absolute(url), { ...headers, ...extra }) };
@@ -50,6 +80,10 @@
     const response = body === undefined
       ? await cadence.http.get(absolute(url), options)
       : await cadence.http.post(absolute(url), body, options);
+    if (response.status === 401) throw failure('loginRequired', 'HTTP 401');
+    if ([403, 503].includes(response.status) && /cf-turnstile|cf-chl-|Just a moment/i.test(response.body)) {
+      throw failure('challengeRequired', 'Site challenge');
+    }
     if (response.status < 200 || response.status >= 300) throw Error('HTTP ' + response.status);
     return response;
   }
@@ -115,7 +149,9 @@
     for (const node of await doc.select(config[mode + 'Selector'] || config.items)) {
       const link = node.hasAttr(config.linkAttr || 'href') ? node : await first(node, config[mode + 'Link'] || config.link || 'a[href]');
       const cover = await first(node, config.listCover || 'img');
-      const url = config.linkPrefix ? config.linkPrefix + link.attr(config.linkAttr) : attr(link, config.linkAttr || 'href');
+      const raw = link?.attr(config.linkAttr || 'href');
+      if (!raw || /[\x00-\x1f\x7f]/.test(raw)) continue;
+      const url = config.linkPrefix ? config.linkPrefix + raw : attr(link, config.linkAttr || 'href');
       const label = config[mode + 'Title'] || config.listTitle;
       const title = (label && await text(node, label)) || link?.attr('title') || link?.text().trim() || cover?.attr('alt');
       if (url && title) rows.push({ url, title, cover: await coverImage(cover, config.coverAttr) });
@@ -215,7 +251,7 @@
   }
 
   async function images(doc, chapter) {
-    if (config.locked && await doc.selectFirst(config.locked)) throw Error('Restricted chapter');
+    if (config.locked && await doc.selectFirst(config.locked)) throw failure('lockedChapter', 'Restricted chapter');
     const links = config.pageNumbers && await doc.select(config.pageNumbers);
     const urls = await paginated(doc, config.pageNext, imageList);
     if (links) {
@@ -228,9 +264,6 @@
     }
     return urls;
   }
-
-  const custom = adapter({ base, origin, config, manifest, headers, html, json, request, cards, details,
-    chapters, images, text, image, attr, format, form, pathOf, absolute, codecs, ...codecs });
 
   function mediaHeaders(url, extra) {
     const defaults = config.imageHeaders && (!config.foreignImages || !url.startsWith(origin + '/'))
@@ -245,9 +278,10 @@
     return fields;
   }
 
-  async function browse(mode, page, keyword = '') {
+  async function browse(mode, page, keyword = '', filters = {}) {
+    selectMirror();
     let result;
-    if (custom.list) result = await custom.list(mode, page, keyword);
+    if (custom.list) result = await custom.list(mode, page, keyword, filters);
     else {
       const route = format(config[mode], page, keyword);
       const url = route.startsWith('/') ? base + route : route;
@@ -257,24 +291,35 @@
     }
     const items = [];
     const ids = new Set();
+    let invalidCard;
     const filter = config.languageFilter;
     for (const row of result.rows) {
-      if (filter?.suffix && row.title.endsWith(filter.suffix) === filter.exclude) continue;
-      const path = pathOf(row.url);
-      const mediaId = await encodeKey(config.lowercase ? path.toLowerCase() : path);
-      if (ids.has(mediaId)) continue;
-      const title = plain(row.title);
-      if (!title) throw Error('Missing title');
-      ids.add(mediaId);
-      items.push({ mediaId, title, remark: '', ...coverFields(row) });
+      const title = typeof row.title === 'string' && plain(row.title);
+      if (!title || !row.url) {
+        invalidCard ??= Error(!title ? 'Missing title' : 'Invalid media URL');
+        continue;
+      }
+      if (filter?.suffix && title.endsWith(filter.suffix) === filter.exclude) continue;
+      try {
+        const path = pathOf(row.url);
+        const mediaId = await encodeKey(config.lowercase ? path.toLowerCase() : path);
+        if (ids.has(mediaId)) continue;
+        items.push({ mediaId, title, remark: '', ...coverFields(row) });
+        ids.add(mediaId);
+      } catch (error) {
+        if (!(error instanceof URIError) && !['Invalid media URL', 'Foreign logical path', 'Unsafe logical path'].includes(error.message)) throw error;
+        invalidCard ??= error;
+      }
     }
+    if (!items.length && invalidCard) throw invalidCard;
     return { items, hasNextPage: !!result.hasNextPage };
   }
 
-  if (config.popular) globalThis.getPopular = async (page = 1) => browse('popular', page);
-  if (config.latest) globalThis.getLatest = async (page = 1) => browse('latest', page);
-  globalThis.search = async (keyword, page = 1, filters = {}) => browse('search', page, keyword);
+  if (config.popular) globalThis.getPopular = async (page = 1, filters = {}) => browse('popular', page, '', filters);
+  if (config.latest) globalThis.getLatest = async (page = 1, filters = {}) => browse('latest', page, '', filters);
+  globalThis.search = async (keyword, page = 1, filters = {}) => browse('search', page, keyword, filters);
   globalThis.getDetail = async id => {
+    selectMirror();
     const path = await decodeKey(id);
     const manga = custom.detail ? await custom.detail(path) : await details(await html(path), path);
     const list = [];
@@ -292,7 +337,7 @@
       tags: manga.tags && [...new Set(manga.tags.map(plain).filter(Boolean))],
       desc: plain(manga.desc), author: plain(manga.author), chapters: list };
   };
-  globalThis.getChapterPages = async (comicId, chapterId) => {
+  async function loadPages(comicId, chapterId) {
     const comic = await decodeKey(comicId);
     const chapter = await decodeKey(chapterId);
     let urls;
@@ -301,37 +346,50 @@
       let response = await request(chapter);
       const go = response.url.match(/[?&]go=([^&]+)/)?.[1];
       if (go) response = await request(pathOf(decodeURIComponent(go)));
-      if (/[?&]go=/.test(response.url)) throw Error('Restricted chapter');
+      if (/[?&]go=/.test(response.url)) throw failure('lockedChapter', 'Restricted chapter');
       urls = await images(await cadence.html.parse(response.body, response.url), chapter);
     } else urls = await images(await html(chapter), chapter);
     if (!urls.length) throw Error('Missing pages');
-    return { pages: urls.map((page, index) => {
-      const url = absolute(typeof page === 'string' ? page : page?.url);
-      if (!url) throw Error('Invalid page');
-      const result = { index, url, httpHeaders: mediaHeaders(url, page.httpHeaders) };
-      if (page.imageTransform !== undefined) result.imageTransform = validateTransform(page.imageTransform);
-      return result;
-    }) };
+    return urls;
+  }
+
+  function resolved(page) {
+    const url = absolute(typeof page === 'string' ? page : page?.url);
+    if (!url) throw Error('Invalid page');
+    const result = { url, httpHeaders: mediaHeaders(url, page.httpHeaders) };
+    if (page.imageTransform !== undefined) result.imageTransform = validateTransform(page.imageTransform);
+    return result;
+  }
+
+  globalThis.getChapterPages = async (comicId, chapterId) => {
+    selectMirror();
+    const pages = await loadPages(comicId, chapterId);
+    if (config.lazyPages) current = { comicId, chapterId, pages };
+    return { pages: pages.map((page, index) => config.lazyPages
+      ? { index, lazy: true, pageToken: String(index + 1) }
+      : { index, ...resolved(page) }) };
+  };
+  if (config.lazyPages) globalThis.resolvePageUrl = async (comicId, chapterId, token) => {
+    selectMirror();
+    if (!/^[1-9]\d{0,4}$/.test(token)) throw Error('Invalid page token');
+    const pages = current?.comicId === comicId && current.chapterId === chapterId
+      ? current.pages : await loadPages(comicId, chapterId);
+    const page = pages[Number(token) - 1];
+    if (!page) throw Error('Invalid page token');
+    return resolved(custom.resolve ? await custom.resolve(page) : page);
   };
 })(
 {
   "schemaVersion": 2,
-  "id": "kei.zh.guazimanhua",
-  "name": "瓜子漫画",
   "mediaType": "comic",
-  "version": "1.6.8.1.2.0",
   "lang": "zh",
   "nsfw": false,
   "contentWarning": "safe",
-  "baseUrl": "https://www.guazimanhua.com",
+  "version": "1.7.0",
   "iconUrl": "https://cdn.jsdelivr.net/gh/keiyoushi/extensions-source@main/src/zh/guazimanhua/res/mipmap-xxxhdpi/ic_launcher.png",
-  "origin": {
-    "provider": "keiyoushi",
-    "pkg": "eu.kanade.tachiyomi.extension.zh.guazimanhua",
-    "sourceId": "9103931521355991619",
-    "commit": "216ab6d473dc983c386965e5124ccc1d61b777c2",
-    "convertedBy": "keiyoushi-converter@1.2.0"
-  },
+  "id": "kei.zh.guazimanhua",
+  "name": "瓜子漫画",
+  "baseUrl": "https://www.guazimanhua.com",
   "capabilities": [
     "popular",
     "latest",
@@ -341,36 +399,19 @@
   ]
 },
 {
-  "searchMode": "html",
-  "search": "https://www.guazimanhua.com/category.php?keyword={q}&sort=hits&page={page}",
-  "searchSelector": "article.card",
-  "searchNext": "nav.pager a",
-  "searchLink": "a.cover-wrap",
-  "searchTitle": "h3 a",
-  "popularMode": "html",
-  "popular": "https://www.guazimanhua.com/category.php?sort=hits&page={page}",
-  "popularSelector": "article.card",
-  "popularNext": "nav.pager a",
-  "popularLink": "a.cover-wrap",
-  "popularTitle": "h3 a",
-  "latestMode": "html",
-  "latest": "https://www.guazimanhua.com/category.php?sort=update&page={page}",
-  "latestSelector": "article.card",
-  "latestNext": "nav.pager a",
-  "latestLink": "a.cover-wrap",
-  "latestTitle": "h3 a",
-  "listMode": "html",
+  "popular": "/category.php?sort=hits&page={page}",
+  "latest": "/category.php?sort=update&page={page}",
+  "search": "/category.php?keyword={q}&sort=hits&page={page}",
   "items": "article.card",
   "link": "a.cover-wrap",
   "listTitle": "h3 a",
+  "next": "nav.pager a:contains(>)",
+  "title": ".mobile-comic-title, h1, meta[property=\"og:title\"]",
+  "cover": "img.mobile-comic-cover",
+  "desc": "p.mobile-comic-desc",
   "chapters": "section.mobile-comic-all-chapters div.mobile-chapter-grid a",
-  "title": "div.mobile-comic-title",
-  "partSelector": false,
-  "totalSelector": false,
-  "single": false,
   "pages": "section[data-reader-images] img",
-  "pageAttr": "src",
-  "headers": {}
+  "pageAttr": "src"
 },
 function keyCodec(crypto) {
   function validate(path) {
@@ -392,7 +433,23 @@ function keyCodec(crypto) {
   }
   return { encodeKey, decodeKey };
 },
-function standard() {
-  return {};
-},
+host => {
+      const readerPages = (urls, headers) => urls.map((url, i) => ({ url, httpHeaders: headers(i) }));
+      const create = () => ({});
+      const options = { ...host, readerPages };
+      return (function customize({ html, details }) {
+  return {
+    async detail(path) {
+      const doc = await html(path);
+      const book = await details(doc, path);
+      if (!book.title) book.title = (await doc.selectFirst('img.mobile-comic-cover'))?.attr('alt');
+      return book;
+    },
+  };
+})(options, create);
+    },
 new RegExp("[\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]|<[^>]*>|(?:^|[^a-zA-Z0-9_])(?:(?:[sS][iI][gG]|[sS][iI][gG][nN][aA][tT][uU][rR][eE]|[tT][oO][kK][eE][nN]|[eE][xX][pP][iI][rR][eE][sS]|[xX]-[aA][mM][zZ]-(?:[sS][iI][gG][nN][aA][tT][uU][rR][eE]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[sS][eE][cC][uU][rR][iI][tT][yY]-[tT][oO][kK][eE][nN]|[eE][xX][pP][iI][rR][eE][sS])|[xX]-[gG][oO][oO][gG]-(?:[sS][iI][gG][nN][aA][tT][uU][rR][eE]|[cC][rR][eE][dD][eE][nN][tT][iI][aA][lL]|[eE][xX][pP][iI][rR][eE][sS])|[aA][cC][cC][eE][sS][sS][_-][tT][oO][kK][eE][nN]|[aA][pP][iI][_-][kK][eE][yY])\\s*=|(?:[aA][uU][tT][hH][oO][rR][iI][zZ][aA][tT][iI][oO][nN]|[cC][oO][oO][kK][iI][eE]|[rR][eE][fF][eE][rR][eE][rR]|[uU][sS][eE][rR]-[aA][gG][eE][nN][tT]|[hH][eE][aA][dD][eE][rR][sS]|[xX]-[aA][pP][iI]-[kK][eE][yY]|[xX]-[aA][uU][tT][hH]-[tT][oO][kK][eE][nN]|[xX]-[tT][oO][kK][eE][nN]|[aA][pP][iI]-[kK][eE][yY]|[xX]-[aA][cC][cC][eE][sS][sS]-[tT][oO][kK][eE][nN])\\s*[:：])|://|(?:^|[^a-zA-Z0-9_+-])(?:(?:[dD][aA][tT][aA]|[jJ][aA][vV][aA][sS][cC][rR][iI][pP][tT]|[fF][iI][lL][eE]|[bB][lL][oO][bB]|[hH][tT][tT][pP][sS]?|[wW][sS][sS]?):|(?:[wW][wW][wW]\\.|//)\\S)|//|\\\\|[wW][wW][wW]\\.|<[sS][cC][rR][iI][pP][tT]|[?&](?:[sS][iI][gG]|[tT][oO][kK][eE][nN]|[sS][iI][gG][nN][aA][tT][uU][rR][eE])=|\\.(?:[jJ][pP][eE]?[gG]|[pP][nN][gG]|[gG][iI][fF]|[wW][eE][bB][pP]|[aA][vV][iI][fF]|[bB][mM][pP]|[sS][vV][gG]|[mM][pP]4|[mM]3[uU]8|[wW][eE][bB][mM]|[hH][tT][mM][lL]?)\\b", "u"), {}, undefined);
+
+})();
+
+;globalThis.manifest.verified = {"at":"2026-12-28T02:34:49.807Z","stage":"first_image","region":"CN"};
