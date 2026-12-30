@@ -1,6 +1,6 @@
 # 中文漫画源验收
 
-2026-12-28T02:34:49.807Z
+2026-12-30T02:14:14.863Z
 
 | ID | 通过阶段 | 失败步骤 | 错误 |
 | --- | --- | --- | --- |
@@ -155,3 +155,9 @@
 | kei.zh.toonlook.5303680762449162883 | offline |  |  |
 | kei.zh.xkcd.8162821425156695837 | offline |  |  |
 | kei.zh.yaoime.5795748004620209296 | offline |  |  |
+| kei.zh.jinmantiantang | pages | image | challengeRequired |
+| kei.zh-cn.mangamillion.1593100200301948195 |  | catalog | popular:decode, latest:decode, search:decode |
+| kei.zh-hk.mangamillion.4931345632004567033 |  | catalog | popular:decode, latest:decode, search:decode |
+| kei.zh-tw.mangamillion.5892305961700928875 |  | catalog | popular:decode, latest:decode, search:decode |
+| kei.zh.pandachaika.7139811400769884559 | detail | pages | decode |
+| kei.zh.picacomic |  | catalog | popular:loginRequired, latest:loginRequired, search:loginRequired |
