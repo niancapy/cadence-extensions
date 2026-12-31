@@ -1,15 +1,9 @@
-# 中文漫画源验收
-
-2026-12-30T02:14:14.863Z
-
-| ID | 通过阶段 | 失败步骤 | 错误 |
-| --- | --- | --- | --- |
 | kei.zh.ahrigallery.1372423715108515770 | offline |  |  |
 | kei.zh.asmhentai.2819783147032745073 | offline |  |  |
 | kei.zh.cinblue.7995694354716275847 | offline |  |  |
 | kei.zh.comicfury.6187036261988654925 | offline |  |  |
-| kei.zh-hans.comicomoe.3362126562887981589 | offline |  |  |
-| kei.zh-hant.comicomoe.4802499564814580209 | offline |  |  |
+| kei.zh-hans.comicomoe.3362126562887981589 | catalog | detail | PluginResultError |
+| kei.zh-hant.comicomoe.4802499564814580209 | catalog | detail | PluginResultError |
 | kei.zh.digimonweb.3133590428988410706 | offline |  |  |
 | kei.zh-hans.globalcomix.7151191693036508367 | detail | pages | lockedChapter |
 | kei.zh.hentai3.6260479722543828095 | offline |  |  |
